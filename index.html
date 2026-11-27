@@ -1,0 +1,90 @@
+<!DOCTYPE html>
+<html lang="ar" dir="rtl">
+<head>
+<meta charset="UTF-8">
+<meta name="viewport" content="width=device-width, initial-scale=1.0">
+<title>مختبر التسميع القرآني — نسخة الويب</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<header>
+  <h1>مختبر التسميع القرآني</h1>
+  <p class="sub">راجع حفظك زي ما بتسمع على الشيخ — المصحف مختفي لحد ما تخلص</p>
+  <div class="row">
+    <label>اللغة:
+      <select id="lang"><option value="ar">العربية</option><option value="en">English</option></select>
+    </label>
+    <label>مستوى التسامح:
+      <select id="profile">
+        <option value="native">ناطق بالعربية (تدقيق أعلى)</option>
+        <option value="learner">متعلم غير عربي (تسامح أكبر)</option>
+      </select>
+    </label>
+  </div>
+</header>
+
+<main>
+  <section id="setup">
+    <h2>اختر السورة والنطاق</h2>
+    <div class="row">
+      <label>السورة: <select id="surah"></select></label>
+      <label>من آية: <input id="fromAyah" type="number" min="1" value="1"></label>
+      <label>إلى آية: <input id="toAyah" type="number" min="1" value="7"></label>
+    </div>
+    <p id="surahInfo" class="info"></p>
+    <div class="row">
+      <button id="startBtn" class="primary">🎙️ بدء التسميع</button>
+      <button id="manualBtn">تسميع يدوي (من غير ميكروفون)</button>
+      <button id="imamBtn">وضع الإمام (تصحيح تلقائي أثناء القراءة — تجريبي)</button>
+    </div>
+    <p id="srWarn" class="warn" hidden></p>
+  </section>
+
+  <section id="reciting" hidden>
+    <h2>جاري التسميع… المصحف مختفي</h2>
+    <p>سمّع من حفظك. النص مش ظاهر عشان تقيم نفسك بصدق.</p>
+    <p class="timer" id="timer">00:00</p>
+    <p id="liveInfo" class="info"></p>
+    <button id="stopBtn" class="danger">⏹️ إيقاف وعرض النتيجة</button>
+    <p id="imamNote" class="info" hidden>وضع الإمام (تجريبي): التصحيح بيتم تلقائياً أثناء القراءة للخطأ الواضح المؤكد بس، ومش بيتدخل أبداً في السكوت لأخذ النفس، وبيتجاهل الأصوات المحيطة. جرّبه بره الصلاة الأول، وخلي شيخ يراجعه قبل أي استخدام في صلاة حقيقية. للإنهاء اضغط مطولاً على زر الإيقاف.</p>
+  </section>
+
+  <section id="manual" hidden>
+    <h2>تسميع يدوي</h2>
+    <p>اسمع التلاوة الصحيحة، سمّع لنفسك، وبعدين اظهر النص وعلّم على الكلمات: دوس على الكلمة للتنقل بين صحيحة ← مشكوك فيها ← منسية.</p>
+    <div class="row">
+      <button id="manualReveal">إظهار النص للتعليم</button>
+      <button id="manualDone" class="primary">حفظ النتيجة</button>
+    </div>
+    <div id="manualText" class="mushaf" hidden></div>
+  </section>
+
+  <section id="result" hidden>
+    <h2>النتيجة</h2>
+    <p class="score" id="score"></p>
+    <div id="mushaf" class="mushaf"></div>
+    <div id="errorList" class="errlist"></div>
+    <p class="info">أنواع الأخطاء: <b>نسيان</b> = كلمة أو كلمتين اتنسوا، <b>تجاوز</b> = تخطيت جزء أطول وكملت، <b>تبديل</b> = قلت كلمة مكان كلمة. الأصفر = مشكوك في سماعها (ممكن تكون صحيحة والميكروفون مسمعش كويس).</p>
+    <div class="row">
+      <button id="playAudio">🔊 سماع التلاوة الصحيحة</button>
+      <button id="speakFeedback">🗣️ تصحيح صوتي (صوت ذكاء اصطناعي)</button>
+      <button id="againBtn">تسميع جديد</button>
+    </div>
+    <details><summary>النص اللي اتسمع منك</summary><p id="transcript"></p></details>
+  </section>
+
+  <section id="history">
+    <h2>سجل الجلسات والتقدم</h2>
+    <div id="progress"></div>
+    <ul id="sessions"></ul>
+  </section>
+
+  <footer>
+    <p>وسيلة مراجعة ومذاكرة فقط، لا تغني عن شيخ مقرئ ولا تصلح للإجازة. التعرف على الصوت ممكن يغلط.</p>
+    <p>نص القرآن العثماني: Tanzil Project (tanzil.net) عبر AlQuran Cloud — CC BY 3.0، من غير أي تغيير في النص. التلاوة: مشاري راشد العفاسي عبر Islamic Network CDN. رواية حفص فقط في هذه النسخة.</p>
+    <p>هذه النسخة بلا إعلانات وبلا دفع. خطة الربح المستقبلية لنسخة المتاجر: مجانية للمستخدم، من إعلانات مفلترة حلال فقط (محظورة أثناء التسميع والصلاة) أو تبرعات اختيارية أو رعاية مؤسسات أو لوحات معلمين للمدارس.</p>
+  </footer>
+</main>
+<script src="app.js"></script>
+</body>
+</html>

@@ -1,0 +1,31 @@
+* { box-sizing: border-box; }
+body { font-family: system-ui, "Segoe UI", Tahoma, sans-serif; margin: 0; background: #f7f3ea; color: #222; }
+header, main { max-width: 860px; margin: 0 auto; padding: 16px; }
+h1 { margin-bottom: 4px; color: #14532d; }
+.sub { color: #555; margin-top: 0; }
+section { background: #fff; border: 1px solid #e3dcc8; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
+.row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
+button { padding: 10px 16px; border-radius: 8px; border: 1px solid #999; background: #fff; cursor: pointer; font-size: 15px; }
+button.primary { background: #14532d; color: #fff; border-color: #14532d; }
+button.danger { background: #b91c1c; color: #fff; border-color: #b91c1c; }
+select, input { padding: 8px; border-radius: 6px; border: 1px solid #bbb; font-size: 15px; }
+input[type=number] { width: 80px; }
+.info { color: #444; }
+.warn { color: #b45309; background: #fff7ed; border: 1px solid #fed7aa; padding: 10px; border-radius: 8px; }
+.timer { font-size: 28px; font-variant-numeric: tabular-nums; }
+.score { font-size: 22px; font-weight: bold; color: #14532d; }
+.mushaf { font-family: "Amiri Quran", "Traditional Arabic", serif; font-size: 26px; line-height: 2.1; background: #fffdf5; border: 1px solid #e3dcc8; border-radius: 10px; padding: 18px; }
+.mushaf .basmala { text-align: center; display: block; margin-bottom: 10px; }
+.mushaf .ayahnum { color: #14532d; font-size: 20px; }
+.mushaf .w.missed { color: #b91c1c; text-decoration: line-through; }
+.mushaf .w.doubtful { color: #b45309; background: #fef3c7; border-radius: 4px; padding: 0 2px; }
+.mushaf .w { cursor: default; }
+#manualText .w { cursor: pointer; }
+footer { color: #666; font-size: 13px; }
+#sessions li { margin: 6px 0; }
+.errlist { margin: 14px 0; }
+.errlist h3 { color: #14532d; margin: 10px 0 6px; }
+.errlist ul { margin: 6px 0; padding-inline-start: 22px; }
+.errlist li { margin: 5px 0; font-size: 16px; }
+.errlist .ok { color: #14532d; font-weight: bold; }
+#liveInfo { font-size: 17px; font-weight: bold; color: #14532d; }
