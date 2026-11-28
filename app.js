@@ -35,7 +35,7 @@ ar: {
   manualHint: "اسمع التلاوة الصحيحة، سمّع لنفسك، وبعدين اظهر النص وعلّم على الكلمات: دوس على الكلمة للتنقل بين صحيحة ← مشكوك فيها ← منسية.",
   manualReveal: "إظهار النص للتعليم", manualDone: "حفظ النتيجة",
   resultTitle: "النتيجة",
-  errTypesNote: "أنواع الأخطاء: <b>نسيان</b> = كلمة أو كلمتين اتنسوا، <b>تجاوز</b> = تخطيت جزء أطول وكملت، <b>تبديل</b> = قلت كلمة مكان كلمة. الأصفر = مشكوك في سماعها (ممكن تكون صحيحة والميكروفون مسمعش كويس).",
+  errTypesNote: "أنواع الأخطاء: <b>نسيان</b> = كلمة أو كلمتين اتنسوا، <b>تجاوز</b> = تخطيت جزء أطول وكملت، <b>تبديل</b> = قلت كلمة مكان كلمة. الكلمات القريبة في النطق بتتحسب صحيحة (غلط سماع من الميكروفون مش خطأ منك).",
   tashkeelNote: "تنبيه مهم: النص المعروض هو نص المصحف العثماني كما هو بالتشكيل من غير أي تغيير. الأداة دي بتتحقق من الكلمات بس (نسيان/تجاوز/تبديل)، ومش بتقدر تتحقق من التشكيل والتجويد — مراجعة التشكيل والنطق الدقيق تكون مع شيخ مقرئ.",
   playAudio: "🔊 سماع التلاوة الصحيحة", speakFeedbackBtn: "🗣️ تصحيح صوتي (صوت ذكاء اصطناعي)", againBtn: "تسميع جديد",
   heardTitle: "الكلمات زي ما قلتها",
@@ -49,7 +49,7 @@ ar: {
   srWarnInit: "تنبيه: متصفحك لا يدعم التعرف على الصوت (جرّب Chrome أو Edge). التسميع اليدوي متاح.",
   scoreText: "نتيجتك: {n}٪", heardEmpty: "(لم يُسمع نص — جرّب تقرب من الميكروفون)",
   errorsTitle: "أخطاؤك ونوع كل خطأ",
-  noErrors: "لا توجد أخطاء واضحة. الكلمات الصفراء (إن وجدت) مشكوك في سماعها فقط.",
+  noErrors: "لا توجد أخطاء واضحة. قراءتك صحيحة.",
   errForgot: "نسيان", errSkipped: "تجاوز", errSubstituted: "تبديل",
   subItem: "قلت «{heard}» مكان «{word}» — آية {ayah}", errItem: "«{word}» — آية {ayah}",
   correctionsTitle: "تصحيحات تمت أثناء القراءة",
@@ -64,15 +64,7 @@ ar: {
   tashkeelPlaceholder: "اكتب الآيات هنا بالتشكيل…", tashkeelCheck: "افحص التشكيل", tashkeelScore: "نتيجة التشكيل: {n}٪",
   tashkeelPerfect: "التشكيل مضبوط بالكامل، أحسنت.", tashkeelWrongHaraka: "حركة غلط: كتبت «{typed}» والصح «{correct}»",
   tashkeelMissing: "حرف ناقص: «{unit}»", tashkeelExtra: "حروف زائدة: {units}", tashkeelEmpty: "اكتب النص الأول وبعدين افحص.",
-  harTitle: "فحص الحركات من الصوت (تجريبي)", harHint: "بيستخدم نماذج قرآنية متخصصة بتطلع النص بالتشكيل، وبيقارنها بالمصحف. النتائج للمراجعة بس — النموذج ممكن يغلط، ولازم مراجعة شيخ. الصوت بيتبعت لـ Hugging Face عشان يتحول لنص.",
-  harTokenLabel: "مفتاح Hugging Face (مجاني):", harTokenPh: "hf_...",
-  harTokenHint: "اعمل حساب مجاني على huggingface.co وبعدين من Settings ← Access Tokens اعمل مفتاح Read والصقه هنا. المفتاح بيتحفظ على جهازك بس.",
-  harModelLabel: "النموذج:", harModelWhisper: "Whisper قرآني (صغير)", harModelFast: "FastConformer قرآني",
-  harRecord: "🎙️ سجّل وافحص", harRecording: "⏹️ إيقاف وإرسال", harSending: "جاري إرسال الصوت للنموذج…",
-  harHeardTitle: "النموذج سمعك كده:", harScore: "تطابق الحركات مع المصحف: {n}٪",
-  harReviewTitle: "مواضع للمراجعة مع شيخ (مش أخطاء مؤكدة):", harPerfect: "الحركات مطابقة للمصحف حسب النموذج.",
-  harNoToken: "حط مفتاح Hugging Face الأول.", harError: "حصلت مشكلة: {msg}", harLoading: "النموذج بيجهز، هنحاول تاني…"
-},
+  },
 en: {
   title: "Quran Recitation Tester",
   subtitle: "Review your memorization like reciting to a sheikh — the mushaf stays hidden until you finish",
@@ -91,7 +83,7 @@ en: {
   manualHint: "Listen to the correct recitation, recite to yourself, then reveal the text and mark the words: tap a word to cycle correct ← doubtful ← forgotten.",
   manualReveal: "Reveal text for marking", manualDone: "Save result",
   resultTitle: "Result",
-  errTypesNote: "Error types: <b>Forgotten</b> = one or two words forgotten, <b>Skipped</b> = you jumped over a longer stretch and continued, <b>Substituted</b> = you said a different word in place of the correct one. Yellow = doubtful hearing (it may be correct and the microphone didn't hear well).",
+  errTypesNote: "Error types: <b>Forgotten</b> = one or two words forgotten, <b>Skipped</b> = you jumped over a longer stretch and continued, <b>Substituted</b> = you said a different word in place of the correct one. Words heard close to the correct ones count as correct (a microphone mishearing is not your error).",
   tashkeelNote: "Important: the displayed text is the Uthmani mushaf text exactly as it is, with full tashkeel, unchanged. This tool only checks words (forgotten/skipped/substituted); it cannot verify tashkeel or tajweed — review of tashkeel and precise pronunciation should be with a qualified sheikh.",
   playAudio: "🔊 Listen to the correct recitation", speakFeedbackBtn: "🗣️ Audio correction (AI voice)", againBtn: "New recitation",
   heardTitle: "The words as you said them",
@@ -105,7 +97,7 @@ en: {
   srWarnInit: "Note: your browser does not support speech recognition (try Chrome or Edge). Manual recitation is available.",
   scoreText: "Your score: {n}%", heardEmpty: "(No speech heard — try moving closer to the microphone)",
   errorsTitle: "Your errors and their types",
-  noErrors: "No clear errors. Yellow words (if any) are only doubtful hearings.",
+  noErrors: "No clear errors. Your recitation is correct.",
   errForgot: "Forgotten", errSkipped: "Skipped", errSubstituted: "Substituted",
   subItem: "You said «{heard}» instead of «{word}» — ayah {ayah}", errItem: "«{word}» — ayah {ayah}",
   correctionsTitle: "Corrections made during recitation",
@@ -120,15 +112,7 @@ en: {
   tashkeelPlaceholder: "Type the ayahs here with tashkeel…", tashkeelCheck: "Check tashkeel", tashkeelScore: "Tashkeel score: {n}%",
   tashkeelPerfect: "Tashkeel is fully correct, well done.", tashkeelWrongHaraka: "Wrong haraka: you wrote «{typed}», correct is «{correct}»",
   tashkeelMissing: "Missing letter: «{unit}»", tashkeelExtra: "Extra letters: {units}", tashkeelEmpty: "Type the text first, then check.",
-  harTitle: "Harakat check from voice (experimental)", harHint: "Uses specialized Quran models that output diacritized text and compares it with the mushaf. Results are for review only — the model can err, and a sheikh's review is still needed. Audio is sent to Hugging Face for transcription.",
-  harTokenLabel: "Hugging Face token (free):", harTokenPh: "hf_...",
-  harTokenHint: "Create a free account at huggingface.co, then in Settings ← Access Tokens create a Read token and paste it here. The token is stored only on your device.",
-  harModelLabel: "Model:", harModelWhisper: "Quran Whisper (small)", harModelFast: "Quran FastConformer",
-  harRecord: "🎙️ Record and check", harRecording: "⏹️ Stop and send", harSending: "Sending audio to the model…",
-  harHeardTitle: "The model heard you as:", harScore: "Harakat match with the mushaf: {n}%",
-  harReviewTitle: "Places to review with a sheikh (not certain errors):", harPerfect: "Harakat match the mushaf according to the model.",
-  harNoToken: "Enter your Hugging Face token first.", harError: "Something went wrong: {msg}", harLoading: "The model is loading, retrying…"
-},
+  },
 ur: {
   title: "قرآن سنانے کی جانچ",
   subtitle: "اپنا حفظ ایسے دہرائیں جیسے شیخ کو سنا رہے ہوں — مصحف آخر تک چھپا رہتا ہے",
@@ -147,7 +131,7 @@ ur: {
   manualHint: "درست تلاوت سنیں، خود کو سنائیں، پھر متن ظاہر کر کے الفاظ پر نشان لگائیں: لفظ پر دبائیں تو درست ← مشکوک ← بھولا ہوا بدلتا ہے۔",
   manualReveal: "نشان لگانے کے لیے متن دکھائیں", manualDone: "نتیجہ محفوظ کریں",
   resultTitle: "نتیجہ",
-  errTypesNote: "غلطیوں کی اقسام: <b>بھولنا</b> = ایک یا دو الفاظ بھول گئے، <b>چھوڑنا</b> = لمبا حصہ چھوڑ کر آگے بڑھ گئے، <b>بدلنا</b> = درست لفظ کی جگہ دوسرا لفظ کہا۔ پیلا = سننے میں مشکوک (ممکن ہے درست ہو اور مائیک نے ٹھیک نہ سنا ہو)۔",
+  errTypesNote: "غلطیوں کی اقسام: <b>بھولنا</b> = ایک یا دو الفاظ بھول گئے، <b>چھوڑنا</b> = لمبا حصہ چھوڑ کر آگے بڑھ گئے، <b>بدلنا</b> = درست لفظ کی جگہ دوسرا لفظ کہا۔ درست الفاظ کے قریب سنے گئے الفاظ درست شمار ہوتے ہیں (مائیک کی غلطی آپ کی غلطی نہیں)۔",
   tashkeelNote: "اہم نوٹ: دکھایا گیا متن عثمانی مصحف کا متن ہے، مکمل تشكيل کے ساتھ، بغیر کسی تبدیلی کے۔ یہ آلہ صرف الفاظ جانچتا ہے (بھولنا/چھوڑنا/بدلنا)؛ یہ تشكيل یا تجوید کی جانچ نہیں کر سکتا — تشكيل اور درست تلفظ کا جائزہ کسی مستند شیخ سے کروائیں۔",
   playAudio: "🔊 درست تلاوت سنیں", speakFeedbackBtn: "🗣️ صوتی اصلاح (مصنوعی ذہانت کی آواز)", againBtn: "نیا سنانا",
   heardTitle: "الفاظ جیسے آپ نے کہے",
@@ -161,7 +145,7 @@ ur: {
   srWarnInit: "نوٹ: آپ کا براؤزر آواز کی شناخت کی حمایت نہیں کرتا (Chrome یا Edge آزمائیں)۔ دستی سنانا دستیاب ہے۔",
   scoreText: "آپ کا اسکور: {n}٪", heardEmpty: "(کوئی آواز نہیں سنی گئی — مائیکروفون کے قریب ہونے کی کوشش کریں)",
   errorsTitle: "آپ کی غلطیاں اور ان کی اقسام",
-  noErrors: "کوئی واضح غلطی نہیں۔ پیلے الفاظ (اگر ہوں) صرف سننے میں مشکوک ہیں۔",
+  noErrors: "کوئی واضح غلطی نہیں۔ آپ کی تلاوت درست ہے۔",
   errForgot: "بھولنا", errSkipped: "چھوڑنا", errSubstituted: "بدلنا",
   subItem: "آپ نے «{word}» کی جگہ «{heard}» کہا — آیت {ayah}", errItem: "«{word}» — آیت {ayah}",
   correctionsTitle: "تلاوت کے دوران کی گئی اصلاحات",
@@ -176,15 +160,7 @@ ur: {
   tashkeelPlaceholder: "آیات یہاں تشکیل کے ساتھ لکھیں…", tashkeelCheck: "تشکیل جانچیں", tashkeelScore: "تشکیل کا اسکور: {n}٪",
   tashkeelPerfect: "تشکیل مکمل درست ہے، شاباش۔", tashkeelWrongHaraka: "غلط حرکت: آپ نے «{typed}» لکھا، درست «{correct}» ہے",
   tashkeelMissing: "غائب حرف: «{unit}»", tashkeelExtra: "زائد حروف: {units}", tashkeelEmpty: "پہلے متن لکھیں، پھر جانچیں۔",
-  harTitle: "آواز سے حرکات کی جانچ (تجرباتی)", harHint: "یہ خصوصی قرآنی ماڈلز استعمال کرتا ہے جو اعراب کے ساتھ متن دیتے ہیں اور مصحف سے موازنہ کرتا ہے۔ نتائج صرف جائزے کے لیے ہیں — ماڈل غلطی کر سکتا ہے، شیخ کا جائزہ پھر بھی ضروری ہے۔ آواز تحریر کے لیے Hugging Face کو بھیجی جاتی ہے۔",
-  harTokenLabel: "Hugging Face ٹوکن (مفت):", harTokenPh: "hf_...",
-  harTokenHint: "huggingface.co پر مفت اکاؤنٹ بنائیں، پھر Settings ← Access Tokens میں Read ٹوکن بنا کر یہاں چسپاں کریں۔ ٹوکن صرف آپ کے آلے پر محفوظ ہوتا ہے۔",
-  harModelLabel: "ماڈل:", harModelWhisper: "قرآنی Whisper (چھوٹا)", harModelFast: "قرآنی FastConformer",
-  harRecord: "🎙️ ریکارڈ کریں اور جانچیں", harRecording: "⏹️ روکیں اور بھیجیں", harSending: "آواز ماڈل کو بھیجی جا رہی ہے…",
-  harHeardTitle: "ماڈل نے آپ کو یوں سنا:", harScore: "مصحف سے حرکات کی مطابقت: {n}٪",
-  harReviewTitle: "شیخ کے ساتھ جائزے کی جگہیں (یقینی غلطیاں نہیں):", harPerfect: "ماڈل کے مطابق حرکات مصحف سے مطابق ہیں۔",
-  harNoToken: "پہلے اپنا Hugging Face ٹوکن درج کریں۔", harError: "کچھ غلط ہوا: {msg}", harLoading: "ماڈل لوڈ ہو رہا ہے، دوبارہ کوشش…"
-},
+  },
 fr: {
   title: "Testeur de récitation coranique",
   subtitle: "Révisez votre mémorisation comme devant un cheikh — le mushaf reste caché jusqu'à la fin",
@@ -203,7 +179,7 @@ fr: {
   manualHint: "Écoutez la récitation correcte, récitez pour vous-même, puis affichez le texte et marquez les mots : touchez un mot pour alterner correct ← douteux ← oublié.",
   manualReveal: "Afficher le texte pour marquer", manualDone: "Enregistrer le résultat",
   resultTitle: "Résultat",
-  errTypesNote: "Types d'erreurs : <b>Oubli</b> = un ou deux mots oubliés, <b>Saut</b> = vous avez sauté un passage plus long et continué, <b>Substitution</b> = vous avez dit un autre mot à la place du bon. Jaune = audition douteuse (peut être correct, le micro n'a pas bien entendu).",
+  errTypesNote: "Types d'erreurs : <b>Oubli</b> = un ou deux mots oubliés, <b>Saut</b> = vous avez sauté un passage plus long et continué, <b>Substitution</b> = vous avez dit un autre mot à la place du bon. Les mots entendus proches des bons comptent comme corrects (une mauvaise audition du micro n'est pas votre erreur).",
   tashkeelNote: "Important : le texte affiché est le texte du mushaf uthmani tel quel, avec le tashkeel complet, sans aucun changement. Cet outil ne vérifie que les mots (oubli/saut/substitution) ; il ne peut pas vérifier le tashkeel ni le tajwid — la révision du tashkeel et de la prononciation précise doit se faire avec un cheikh qualifié.",
   playAudio: "🔊 Écouter la récitation correcte", speakFeedbackBtn: "🗣️ Correction audio (voix IA)", againBtn: "Nouvelle récitation",
   heardTitle: "Les mots tels que vous les avez dits",
@@ -217,7 +193,7 @@ fr: {
   srWarnInit: "Note : votre navigateur ne prend pas en charge la reconnaissance vocale (essayez Chrome ou Edge). La récitation manuelle est disponible.",
   scoreText: "Votre score : {n}%", heardEmpty: "(Aucune voix entendue — essayez de vous rapprocher du micro)",
   errorsTitle: "Vos erreurs et leurs types",
-  noErrors: "Aucune erreur claire. Les mots jaunes (s'il y en a) sont seulement des auditions douteuses.",
+  noErrors: "Aucune erreur claire. Votre récitation est correcte.",
   errForgot: "Oubli", errSkipped: "Saut", errSubstituted: "Substitution",
   subItem: "Vous avez dit « {heard} » au lieu de « {word} » — verset {ayah}", errItem: "« {word} » — verset {ayah}",
   correctionsTitle: "Corrections faites pendant la récitation",
@@ -232,15 +208,7 @@ fr: {
   tashkeelPlaceholder: "Écrivez les versets ici avec le tashkeel…", tashkeelCheck: "Vérifier le tashkeel", tashkeelScore: "Score de tashkeel : {n}%",
   tashkeelPerfect: "Le tashkeel est entièrement correct, bravo.", tashkeelWrongHaraka: "Haraka incorrecte : vous avez écrit «{typed}», correct : «{correct}»",
   tashkeelMissing: "Lettre manquante : «{unit}»", tashkeelExtra: "Lettres en trop : {units}", tashkeelEmpty: "Écrivez d'abord le texte, puis vérifiez.",
-  harTitle: "Vérification des harakat par la voix (expérimental)", harHint: "Utilise des modèles coraniques spécialisés qui produisent un texte vocalisé et le compare au mushaf. Résultats à titre de révision uniquement — le modèle peut se tromper et l'avis d'un cheikh reste nécessaire. L'audio est envoyé à Hugging Face pour transcription.",
-  harTokenLabel: "Jeton Hugging Face (gratuit) :", harTokenPh: "hf_...",
-  harTokenHint: "Créez un compte gratuit sur huggingface.co, puis dans Settings ← Access Tokens créez un jeton Read et collez-le ici. Le jeton est stocké uniquement sur votre appareil.",
-  harModelLabel: "Modèle :", harModelWhisper: "Whisper coranique (petit)", harModelFast: "FastConformer coranique",
-  harRecord: "🎙️ Enregistrer et vérifier", harRecording: "⏹️ Arrêter et envoyer", harSending: "Envoi de l'audio au modèle…",
-  harHeardTitle: "Le modèle vous a entendu ainsi :", harScore: "Correspondance des harakat avec le mushaf : {n}%",
-  harReviewTitle: "Passages à revoir avec un cheikh (erreurs non certaines) :", harPerfect: "Les harakat correspondent au mushaf selon le modèle.",
-  harNoToken: "Entrez d'abord votre jeton Hugging Face.", harError: "Un problème est survenu : {msg}", harLoading: "Le modèle se charge, nouvel essai…"
-},
+  },
 id: {
   title: "Penguji Hafalan Al-Qur'an",
   subtitle: "Ulangi hafalanmu seperti menyetor ke ustaz — mushaf tetap tersembunyi sampai selesai",
@@ -259,7 +227,7 @@ id: {
   manualHint: "Dengarkan bacaan yang benar, baca untuk dirimu sendiri, lalu tampilkan teks dan tandai kata-katanya: ketuk kata untuk berganti benar ← ragu ← terlupa.",
   manualReveal: "Tampilkan teks untuk ditandai", manualDone: "Simpan hasil",
   resultTitle: "Hasil",
-  errTypesNote: "Jenis kesalahan: <b>Lupa</b> = satu atau dua kata terlupa, <b>Terlewat</b> = kamu melompati bagian yang lebih panjang lalu lanjut, <b>Tertukar</b> = kamu mengucapkan kata lain menggantikan kata yang benar. Kuning = pendengaran ragu (mungkin benar, mikrofon tidak mendengar dengan baik).",
+  errTypesNote: "Jenis kesalahan: <b>Lupa</b> = satu atau dua kata terlupa, <b>Terlewat</b> = kamu melompati bagian yang lebih panjang lalu lanjut, <b>Tertukar</b> = kamu mengucapkan kata lain menggantikan kata yang benar. Kata yang terdengar mirip dengan kata yang benar dihitung benar (salah dengar mikrofon bukan kesalahanmu).",
   tashkeelNote: "Penting: teks yang ditampilkan adalah teks mushaf Utsmani apa adanya dengan tashkeel lengkap, tanpa perubahan. Alat ini hanya memeriksa kata (lupa/terlewat/tertukar); alat ini tidak bisa memeriksa tashkeel atau tajwid — pemeriksaan tashkeel dan ketepatan pengucapan harus dengan ustaz yang qualified.",
   playAudio: "🔊 Dengarkan bacaan yang benar", speakFeedbackBtn: "🗣️ Koreksi suara (suara AI)", againBtn: "Setoran baru",
   heardTitle: "Kata-kata seperti yang kamu ucapkan",
@@ -273,7 +241,7 @@ id: {
   srWarnInit: "Catatan: browsermu tidak mendukung pengenalan suara (coba Chrome atau Edge). Setoran manual tersedia.",
   scoreText: "Nilaimu: {n}%", heardEmpty: "(Tidak ada suara terdengar — coba dekatkan ke mikrofon)",
   errorsTitle: "Kesalahanmu dan jenisnya",
-  noErrors: "Tidak ada kesalahan yang jelas. Kata kuning (jika ada) hanya pendengaran yang ragu.",
+  noErrors: "Tidak ada kesalahan yang jelas. Bacaanmu benar.",
   errForgot: "Lupa", errSkipped: "Terlewat", errSubstituted: "Tertukar",
   subItem: "Kamu mengucapkan «{heard}» menggantikan «{word}» — ayat {ayah}", errItem: "«{word}» — ayat {ayah}",
   correctionsTitle: "Koreksi yang dilakukan saat membaca",
@@ -288,15 +256,7 @@ id: {
   tashkeelPlaceholder: "Ketik ayat di sini dengan tashkeel…", tashkeelCheck: "Periksa tashkeel", tashkeelScore: "Nilai tashkeel: {n}%",
   tashkeelPerfect: "Tashkeel sepenuhnya benar, bagus.", tashkeelWrongHaraka: "Harakat salah: kamu menulis «{typed}», yang benar «{correct}»",
   tashkeelMissing: "Huruf hilang: «{unit}»", tashkeelExtra: "Huruf berlebih: {units}", tashkeelEmpty: "Ketik teksnya dulu, lalu periksa.",
-  harTitle: "Pemeriksaan harakat dari suara (eksperimental)", harHint: "Menggunakan model Al-Qur'an khusus yang menghasilkan teks berharakat dan membandingkannya dengan mushaf. Hasil hanya untuk ditinjau — model bisa salah, dan tinjauan ustaz tetap diperlukan. Audio dikirim ke Hugging Face untuk ditranskripsikan.",
-  harTokenLabel: "Token Hugging Face (gratis):", harTokenPh: "hf_...",
-  harTokenHint: "Buat akun gratis di huggingface.co, lalu di Settings ← Access Tokens buat token Read dan tempel di sini. Token hanya disimpan di perangkatmu.",
-  harModelLabel: "Model:", harModelWhisper: "Whisper Qur'an (kecil)", harModelFast: "FastConformer Qur'an",
-  harRecord: "🎙️ Rekam dan periksa", harRecording: "⏹️ Berhenti dan kirim", harSending: "Mengirim audio ke model…",
-  harHeardTitle: "Model mendengarmu sebagai:", harScore: "Kecocokan harakat dengan mushaf: {n}%",
-  harReviewTitle: "Bagian untuk ditinjau bersama ustaz (bukan kesalahan pasti):", harPerfect: "Harakat cocok dengan mushaf menurut model.",
-  harNoToken: "Masukkan token Hugging Face dulu.", harError: "Terjadi masalah: {msg}", harLoading: "Model sedang dimuat, mencoba lagi…"
-},
+  },
 tr: {
   title: "Kur'an Ezber Testi",
   subtitle: "Ezberini hocaya dinletir gibi tekrar et — mushaf bitene kadar gizli kalır",
@@ -315,7 +275,7 @@ tr: {
   manualHint: "Doğru kıraati dinle, kendi kendine oku, sonra metni gösterip kelimeleri işaretle: kelimeye dokunarak doğru ← şüpheli ← unutulan arasında geçiş yap.",
   manualReveal: "İşaretlemek için metni göster", manualDone: "Sonucu kaydet",
   resultTitle: "Sonuç",
-  errTypesNote: "Hata türleri: <b>Unutma</b> = bir veya iki kelime unutuldu, <b>Atlama</b> = daha uzun bir bölümü atlayıp devam ettin, <b>Değiştirme</b> = doğru kelime yerine başka kelime söyledin. Sarı = şüpheli duyum (doğru olabilir, mikrofon iyi duymamıştır).",
+  errTypesNote: "Hata türleri: <b>Unutma</b> = bir veya iki kelime unutuldu, <b>Atlama</b> = daha uzun bir bölümü atlayıp devam ettin, <b>Değiştirme</b> = doğru kelime yerine başka kelime söyledin. Doğru kelimelere yakın duyulan kelimeler doğru sayılır (mikrofonun yanlış duyması senin hatan değildir).",
   tashkeelNote: "Önemli: gösterilen metin, tam harekeli Osmanlı mushaf metninin aynısıdır, hiçbir değişiklik yapılmaz. Bu araç yalnızca kelimeleri kontrol eder (unutma/atlama/değiştirme); harekeyi veya tecvidi kontrol edemez — hareke ve doğru telaffuz kontrolü ehil bir hocayla yapılmalıdır.",
   playAudio: "🔊 Doğru kıraati dinle", speakFeedbackBtn: "🗣️ Sesli düzeltme (yapay zekâ sesi)", againBtn: "Yeni dinletme",
   heardTitle: "Söylediğin gibi kelimeler",
@@ -329,7 +289,7 @@ tr: {
   srWarnInit: "Not: tarayıcın ses tanımayı desteklemiyor (Chrome veya Edge dene). Manuel dinletme kullanılabilir.",
   scoreText: "Puanın: %{n}", heardEmpty: "(Ses duyulmadı — mikrofona yaklaşmayı dene)",
   errorsTitle: "Hataların ve türleri",
-  noErrors: "Açık hata yok. Sarı kelimeler (varsa) yalnızca şüpheli duyumlardır.",
+  noErrors: "Açık hata yok. Okuman doğru.",
   errForgot: "Unutma", errSkipped: "Atlama", errSubstituted: "Değiştirme",
   subItem: "«{word}» yerine «{heard}» dedin — ayet {ayah}", errItem: "«{word}» — ayet {ayah}",
   correctionsTitle: "Okuma sırasında yapılan düzeltmeler",
@@ -344,15 +304,7 @@ tr: {
   tashkeelPlaceholder: "Ayetleri harekeleriyle buraya yaz…", tashkeelCheck: "Harekeleri kontrol et", tashkeelScore: "Hareke puanı: %{n}",
   tashkeelPerfect: "Harekeler tamamen doğru, aferin.", tashkeelWrongHaraka: "Yanlış hareke: «{typed}» yazdın, doğrusu «{correct}»",
   tashkeelMissing: "Eksik harf: «{unit}»", tashkeelExtra: "Fazla harfler: {units}", tashkeelEmpty: "Önce metni yaz, sonra kontrol et.",
-  harTitle: "Sesten hareke kontrolü (deneysel)", harHint: "Harekeli metin üreten özel Kur'an modelleri kullanır ve mushaf ile karşılaştırır. Sonuçlar yalnızca gözden geçirme içindir — model hata yapabilir, hoca kontrolü yine gerekir. Ses, yazıya dökülmek üzere Hugging Face'e gönderilir.",
-  harTokenLabel: "Hugging Face anahtarı (ücretsiz):", harTokenPh: "hf_...",
-  harTokenHint: "huggingface.co adresinde ücretsiz hesap oluştur, sonra Settings ← Access Tokens bölümünden bir Read anahtarı oluşturup buraya yapıştır. Anahtar yalnızca cihazında saklanır.",
-  harModelLabel: "Model:", harModelWhisper: "Kur'an Whisper (küçük)", harModelFast: "Kur'an FastConformer",
-  harRecord: "🎙️ Kaydet ve kontrol et", harRecording: "⏹️ Durdur ve gönder", harSending: "Ses modele gönderiliyor…",
-  harHeardTitle: "Model seni şöyle duydu:", harScore: "Harekelerin mushaf ile uyumu: %{n}",
-  harReviewTitle: "Hocayla gözden geçirilecek yerler (kesin hata değil):", harPerfect: "Modele göre harekeler mushaf ile uyumlu.",
-  harNoToken: "Önce Hugging Face anahtarını gir.", harError: "Bir sorun oluştu: {msg}", harLoading: "Model yükleniyor, tekrar deneniyor…"
-}
+  }
 };
 const LOCALES = { ar: "ar-EG", en: "en-US", ur: "ur-PK", fr: "fr-FR", id: "id-ID", tr: "tr-TR" };
 const ERR_LABEL = { "نسيان": "errForgot", "تجاوز": "errSkipped", "تبديل": "errSubstituted" };
@@ -446,13 +398,14 @@ function align(expected, heardRaw) {
     else { extraJ.push(j); j++; }                      // extra heard word
   }
   while (j < m) { extraJ.push(j); j++; }
-  // Near-miss (small edit distance) -> doubtful, not missed
+  // Near-miss (small edit distance) -> correct: a recognition artifact,
+  // not a user error. Only clear misses/substitutions are flagged.
   const used = new Set();
   status.forEach((st, idx) => {
     if (st !== "missed") return;
     for (let k = 0; k < H.length; k++) {
       if (used.has(k) || matchedJ.includes(k)) continue;
-      if (lev(E[idx], H[k]) <= 2) { status[idx] = "doubtful"; used.add(k); break; }
+      if (lev(E[idx], H[k]) <= 2) { status[idx] = "correct"; used.add(k); break; }
     }
   });
   // Classify each missed word.
@@ -575,135 +528,6 @@ async function runTashkeelCheck() {
     html += "</ul>";
   }
   box.innerHTML = html;
-}
-
-/* ---------- Harakat check from voice (EXPERIMENTAL) ----------
-   Records the recitation, sends it to a specialized Quran ASR model on
-   Hugging Face (user's own free token), gets diacritized text back and
-   compares it with the mushaf using checkTashkeel. Differences are shown
-   as places to REVIEW with a sheikh, never as certain errors: the model
-   can mishear, especially on phone microphones. Audio leaves the device
-   to Hugging Face for transcription (stated in the UI). */
-function encodeWav16k(samples, sampleRate) {
-  // Downsample to 16 kHz mono PCM16 WAV (what both models expect).
-  const ratio = sampleRate / 16000;
-  const outLen = Math.floor(samples.length / ratio);
-  const out = new Float32Array(outLen);
-  for (let i = 0; i < outLen; i++) out[i] = samples[Math.floor(i * ratio)];
-  const buf = new ArrayBuffer(44 + outLen * 2);
-  const v = new DataView(buf);
-  const wstr = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
-  wstr(0, "RIFF"); v.setUint32(4, 36 + outLen * 2, true); wstr(8, "WAVEfmt ");
-  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
-  v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
-  wstr(36, "data"); v.setUint32(40, outLen * 2, true);
-  for (let i = 0; i < outLen; i++) {
-    const s = Math.max(-1, Math.min(1, out[i]));
-    v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
-  }
-  return new Blob([buf], { type: "audio/wav" });
-}
-async function blobToWav16k(blob) {
-  const ctx = new (window.AudioContext || window.webkitAudioContext)();
-  const audio = await ctx.decodeAudioData(await blob.arrayBuffer());
-  const ch0 = audio.getChannelData(0);
-  let mono = ch0;
-  if (audio.numberOfChannels > 1) {
-    const ch1 = audio.getChannelData(1);
-    mono = new Float32Array(ch0.length);
-    for (let i = 0; i < ch0.length; i++) mono[i] = (ch0[i] + ch1[i]) / 2;
-  }
-  const wav = encodeWav16k(mono, audio.sampleRate);
-  ctx.close();
-  return wav;
-}
-async function hfTranscribe(model, token, wavBlob, statusEl) {
-  const url = `https://router.huggingface.co/hf-inference/models/${model}`;
-  for (let attempt = 0; attempt < 4; attempt++) {
-    const r = await fetch(url, {
-      method: "POST",
-      headers: { Authorization: `Bearer ${token}`, "Content-Type": "audio/wav" },
-      body: wavBlob,
-    });
-    if (r.status === 503) {  // model loading
-      let wait = 20;
-      try { const j = await r.json(); wait = Math.min(60, Math.ceil(j.estimated_time || 20)); } catch (_) {}
-      statusEl.textContent = t("harLoading");
-      await new Promise(res => setTimeout(res, wait * 1000));
-      continue;
-    }
-    if (!r.ok) {
-      let msg = `HTTP ${r.status}`;
-      try { const j = await r.json(); if (j.error) msg = typeof j.error === "string" ? j.error : JSON.stringify(j.error); } catch (_) {}
-      throw new Error(msg);
-    }
-    const j = await r.json();
-    if (j.error) throw new Error(typeof j.error === "string" ? j.error : JSON.stringify(j.error));
-    return (j.text || "").trim();
-  }
-  throw new Error("model loading timeout");
-}
-let harRecorder = null, harChunks = [];
-async function harToggleRecord() {
-  const btn = $("harRecord"), statusEl = $("harStatus"), box = $("harResult");
-  if (harRecorder && harRecorder.state === "recording") { harRecorder.stop(); return; }
-  const token = $("hfToken").value.trim();
-  if (!token) { statusEl.textContent = t("harNoToken"); return; }
-  localStorage.setItem("hf_token", token);
-  let stream;
-  try {
-    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
-  } catch (e) { statusEl.textContent = tf("harError", { msg: e.message }); return; }
-  harChunks = [];
-  harRecorder = new MediaRecorder(stream);
-  harRecorder.ondataavailable = e => { if (e.data.size) harChunks.push(e.data); };
-  harRecorder.onstop = async () => {
-    stream.getTracks().forEach(tr => tr.stop());
-    btn.textContent = t("harRecord"); btn.disabled = true;
-    statusEl.textContent = t("harSending");
-    try {
-      const wav = await blobToWav16k(new Blob(harChunks, { type: harRecorder.mimeType || "audio/webm" }));
-      const heard = await hfTranscribe($("harModel").value, token, wav, statusEl);
-      const data = await fetchRange(+$("surah").value, +$("fromAyah").value, +$("toAyah").value);
-      const expText = data.ayahs.map(a => a.text).join(" ");
-      const { res, extra, score } = checkTashkeel(expText, heard);
-      let html = `<p><b>${t("harHeardTitle")}</b></p><div class="mushaf">${heard}</div>`;
-      html += `<p class="score">${tf("harScore", { n: score })}</p><div class="mushaf">`;
-      let k = 0;
-      expText.split(/\s+/).filter(Boolean).forEach(w => {
-        const cnt = toUnits(w).length;
-        let spans = "";
-        for (let x = 0; x < cnt && k < res.length; x++, k++) {
-          const r = res[k];
-          spans += r.st === "ok" ? unitStr(r.unit)
-            : `<span class="${r.st === "haraka" ? "tk-bad" : "tk-miss"}">${unitStr(r.unit)}</span>`;
-        }
-        html += `<span class="w">${spans}</span> `;
-      });
-      html += "</div>";
-      const bad = res.filter(r => r.st !== "ok");
-      if (!bad.length && !extra.length) {
-        html += `<p>${t("harPerfect")}</p>`;
-      } else {
-        html += `<p><b>${t("harReviewTitle")}</b></p><ul>`;
-        bad.forEach(r => {
-          html += r.st === "haraka"
-            ? `<li>${tf("tashkeelWrongHaraka", { typed: unitStr(r.typed), correct: unitStr(r.unit) })}</li>`
-            : `<li>${tf("tashkeelMissing", { unit: unitStr(r.unit) })}</li>`;
-        });
-        if (extra.length) html += `<li>${tf("tashkeelExtra", { units: extra.map(unitStr).join(" ") })}</li>`;
-        html += "</ul>";
-      }
-      box.innerHTML = html;
-      statusEl.textContent = "";
-    } catch (e) {
-      statusEl.textContent = tf("harError", { msg: e.message });
-    }
-    btn.disabled = false;
-  };
-  harRecorder.start();
-  btn.textContent = t("harRecording");
-  statusEl.textContent = "";
 }
 
 /* ---------- Data ----------
@@ -911,8 +735,7 @@ async function stopRecitation(silent) {
   const { exp: expectedWords, ay: wordAyah } = expectedOf(current);
   const { status, errors } = align(expectedWords, words(transcript));
   const profile = $("profile").value;
-  // Learner profile: doubtful pronunciation is guidance, not a hard error.
-  const scoreOf = st => st === "correct" ? 1 : st === "doubtful" ? (profile === "learner" ? 0.8 : 0.5) : 0;
+  const scoreOf = st => st === "correct" ? 1 : 0;
   const score = expectedWords.length ? Math.round(100 * status.reduce((a, s) => a + scoreOf(s), 0) / expectedWords.length) : 0;
   renderResult(current, expectedWords, wordAyah, status, errors, score);
   saveSession({ surah, from, to, score, transcript, date: new Date().toISOString(),
@@ -983,7 +806,6 @@ function speakSegments(segs) {
   next();
 }
 function speakFeedback(score, expWords, wordAyah, status, errors) {
-  const doubtful = expWords.filter((_, i) => status[i] === "doubtful");
   const segs = [];
   if (!errors.length) {
     segs.push({ text: t("fbPerfect") });
@@ -1002,7 +824,6 @@ function speakFeedback(score, expWords, wordAyah, status, errors) {
     if (errors.length > 6) segs.push({ text: tf("fbMore", { n: errors.length - 6 }) });
     segs.push({ text: t("fbListen") });
   }
-  if (doubtful.length) segs.push({ text: tf("fbDoubtful", { n: doubtful.length }) });
   speakSegments(segs);
 }
 
@@ -1062,9 +883,6 @@ $("stopBtn").addEventListener("pointerdown", () => { if (imamMode) pressTimer = 
   $("stopBtn").addEventListener(ev, () => clearTimeout(pressTimer)));
 $("againBtn").onclick = () => { $("result").hidden = true; window.scrollTo({ top: 0, behavior: "smooth" }); };
 $("tashkeelCheck").onclick = () => runTashkeelCheck();
-$("harRecord").onclick = () => harToggleRecord();
-$("hfToken").value = localStorage.getItem("hf_token") || "";
-$("hfToken").onchange = () => localStorage.setItem("hf_token", $("hfToken").value.trim());
 $("lang").onchange = e => {
   lang = e.target.value;
   try { localStorage.setItem("tasmee_lang", lang); } catch (_) {}
