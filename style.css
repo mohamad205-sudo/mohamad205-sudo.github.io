@@ -10,6 +10,9 @@ button.primary { background: #14532d; color: #fff; border-color: #14532d; }
 button.danger { background: #b91c1c; color: #fff; border-color: #b91c1c; }
 select, input { padding: 8px; border-radius: 6px; border: 1px solid #bbb; font-size: 15px; }
 input[type=number] { width: 80px; }
+textarea { width: 100%; box-sizing: border-box; font-size: 1.1rem; line-height: 1.9; padding: 8px; }
+.tk-bad { background: #ffe08a; border-radius: 3px; }
+.tk-miss { color: #c00; text-decoration: line-through; }
 .info { color: #444; }
 .warn { color: #b45309; background: #fff7ed; border: 1px solid #fed7aa; padding: 10px; border-radius: 8px; }
 .timer { font-size: 28px; font-variant-numeric: tabular-nums; }

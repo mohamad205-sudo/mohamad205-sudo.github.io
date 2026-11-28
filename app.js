@@ -59,7 +59,19 @@ ar: {
   fbPerfect: "قراءتك صحيحة، أحسنت. واصل المراجعة.", fbScore: "نتيجتك {n} بالمئة.",
   fbForgotPre: "نسيت كلمة", fbSkippedPre: "تجاوزت كلمة", fbSubPre: "بدّلت كلمة", fbSubMid: "فقلت",
   fbAyah: "في الآية {ayah}", fbMore: "وهناك {n} أخطاء أخرى في القائمة.",
-  fbListen: "اسمع التلاوة الصحيحة وكرر.", fbDoubtful: "وفيه {n} كلمات مشكوك في سماعها، راجعها مع شيخ."
+  fbListen: "اسمع التلاوة الصحيحة وكرر.", fbDoubtful: "وفيه {n} كلمات مشكوك في سماعها، راجعها مع شيخ.",
+  tashkeelTitle: "فحص التشكيل (نص مكتوب)", tashkeelHint: "اكتب الآيات المختارة بالتشكيل زي ما حافظها (من غير البسملة)، وهنقارنها حرف حرف بالمصحف ونعلّم على أي حركة غلط. ده فحص للنص المكتوب بس، مش للنطق.",
+  tashkeelPlaceholder: "اكتب الآيات هنا بالتشكيل…", tashkeelCheck: "افحص التشكيل", tashkeelScore: "نتيجة التشكيل: {n}٪",
+  tashkeelPerfect: "التشكيل مضبوط بالكامل، أحسنت.", tashkeelWrongHaraka: "حركة غلط: كتبت «{typed}» والصح «{correct}»",
+  tashkeelMissing: "حرف ناقص: «{unit}»", tashkeelExtra: "حروف زائدة: {units}", tashkeelEmpty: "اكتب النص الأول وبعدين افحص.",
+  harTitle: "فحص الحركات من الصوت (تجريبي)", harHint: "بيستخدم نماذج قرآنية متخصصة بتطلع النص بالتشكيل، وبيقارنها بالمصحف. النتائج للمراجعة بس — النموذج ممكن يغلط، ولازم مراجعة شيخ. الصوت بيتبعت لـ Hugging Face عشان يتحول لنص.",
+  harTokenLabel: "مفتاح Hugging Face (مجاني):", harTokenPh: "hf_...",
+  harTokenHint: "اعمل حساب مجاني على huggingface.co وبعدين من Settings ← Access Tokens اعمل مفتاح Read والصقه هنا. المفتاح بيتحفظ على جهازك بس.",
+  harModelLabel: "النموذج:", harModelWhisper: "Whisper قرآني (صغير)", harModelFast: "FastConformer قرآني",
+  harRecord: "🎙️ سجّل وافحص", harRecording: "⏹️ إيقاف وإرسال", harSending: "جاري إرسال الصوت للنموذج…",
+  harHeardTitle: "النموذج سمعك كده:", harScore: "تطابق الحركات مع المصحف: {n}٪",
+  harReviewTitle: "مواضع للمراجعة مع شيخ (مش أخطاء مؤكدة):", harPerfect: "الحركات مطابقة للمصحف حسب النموذج.",
+  harNoToken: "حط مفتاح Hugging Face الأول.", harError: "حصلت مشكلة: {msg}", harLoading: "النموذج بيجهز، هنحاول تاني…"
 },
 en: {
   title: "Quran Recitation Tester",
@@ -103,7 +115,19 @@ en: {
   fbPerfect: "Your recitation is correct, well done. Keep reviewing.", fbScore: "Your score is {n} percent.",
   fbForgotPre: "You forgot the word", fbSkippedPre: "You skipped the word", fbSubPre: "You substituted the word", fbSubMid: "and said",
   fbAyah: "in ayah {ayah}", fbMore: "And there are {n} more errors in the list.",
-  fbListen: "Listen to the correct recitation and repeat.", fbDoubtful: "And there are {n} words with doubtful hearing; review them with a sheikh."
+  fbListen: "Listen to the correct recitation and repeat.", fbDoubtful: "And there are {n} words with doubtful hearing; review them with a sheikh.",
+  tashkeelTitle: "Tashkeel checker (typed text)", tashkeelHint: "Type the selected ayahs with tashkeel as you memorized them (without the basmala); we compare letter by letter with the mushaf and mark any wrong haraka. This checks written text only, not pronunciation.",
+  tashkeelPlaceholder: "Type the ayahs here with tashkeel…", tashkeelCheck: "Check tashkeel", tashkeelScore: "Tashkeel score: {n}%",
+  tashkeelPerfect: "Tashkeel is fully correct, well done.", tashkeelWrongHaraka: "Wrong haraka: you wrote «{typed}», correct is «{correct}»",
+  tashkeelMissing: "Missing letter: «{unit}»", tashkeelExtra: "Extra letters: {units}", tashkeelEmpty: "Type the text first, then check.",
+  harTitle: "Harakat check from voice (experimental)", harHint: "Uses specialized Quran models that output diacritized text and compares it with the mushaf. Results are for review only — the model can err, and a sheikh's review is still needed. Audio is sent to Hugging Face for transcription.",
+  harTokenLabel: "Hugging Face token (free):", harTokenPh: "hf_...",
+  harTokenHint: "Create a free account at huggingface.co, then in Settings ← Access Tokens create a Read token and paste it here. The token is stored only on your device.",
+  harModelLabel: "Model:", harModelWhisper: "Quran Whisper (small)", harModelFast: "Quran FastConformer",
+  harRecord: "🎙️ Record and check", harRecording: "⏹️ Stop and send", harSending: "Sending audio to the model…",
+  harHeardTitle: "The model heard you as:", harScore: "Harakat match with the mushaf: {n}%",
+  harReviewTitle: "Places to review with a sheikh (not certain errors):", harPerfect: "Harakat match the mushaf according to the model.",
+  harNoToken: "Enter your Hugging Face token first.", harError: "Something went wrong: {msg}", harLoading: "The model is loading, retrying…"
 },
 ur: {
   title: "قرآن سنانے کی جانچ",
@@ -147,7 +171,19 @@ ur: {
   fbPerfect: "آپ کی تلاوت درست ہے، شاباش۔ دہراتے رہیں۔", fbScore: "آپ کا اسکور {n} فیصد ہے۔",
   fbForgotPre: "آپ لفظ بھول گئے", fbSkippedPre: "آپ نے لفظ چھوڑ دیا", fbSubPre: "آپ نے لفظ بدل دیا", fbSubMid: "اور کہا",
   fbAyah: "آیت {ayah} میں", fbMore: "اور فہرست میں {n} مزید غلطیاں ہیں۔",
-  fbListen: "درست تلاوت سنیں اور دہرائیں۔", fbDoubtful: "اور {n} الفاظ سننے میں مشکوک ہیں؛ کسی شیخ سے جائزہ کروائیں۔"
+  fbListen: "درست تلاوت سنیں اور دہرائیں۔", fbDoubtful: "اور {n} الفاظ سننے میں مشکوک ہیں؛ کسی شیخ سے جائزہ کروائیں۔",
+  tashkeelTitle: "تشکیل کی جانچ (لکھا ہوا متن)", tashkeelHint: "منتخب آیات کو تشکیل کے ساتھ لکھیں جیسے آپ نے یاد کی ہیں (بسم اللہ کے بغیر)؛ ہم حرف بہ حرف مصحف سے موازنہ کر کے ہر غلط حرکت نشان زد کریں گے۔ یہ صرف لکھے ہوئے متن کی جانچ ہے، تلفظ کی نہیں۔",
+  tashkeelPlaceholder: "آیات یہاں تشکیل کے ساتھ لکھیں…", tashkeelCheck: "تشکیل جانچیں", tashkeelScore: "تشکیل کا اسکور: {n}٪",
+  tashkeelPerfect: "تشکیل مکمل درست ہے، شاباش۔", tashkeelWrongHaraka: "غلط حرکت: آپ نے «{typed}» لکھا، درست «{correct}» ہے",
+  tashkeelMissing: "غائب حرف: «{unit}»", tashkeelExtra: "زائد حروف: {units}", tashkeelEmpty: "پہلے متن لکھیں، پھر جانچیں۔",
+  harTitle: "آواز سے حرکات کی جانچ (تجرباتی)", harHint: "یہ خصوصی قرآنی ماڈلز استعمال کرتا ہے جو اعراب کے ساتھ متن دیتے ہیں اور مصحف سے موازنہ کرتا ہے۔ نتائج صرف جائزے کے لیے ہیں — ماڈل غلطی کر سکتا ہے، شیخ کا جائزہ پھر بھی ضروری ہے۔ آواز تحریر کے لیے Hugging Face کو بھیجی جاتی ہے۔",
+  harTokenLabel: "Hugging Face ٹوکن (مفت):", harTokenPh: "hf_...",
+  harTokenHint: "huggingface.co پر مفت اکاؤنٹ بنائیں، پھر Settings ← Access Tokens میں Read ٹوکن بنا کر یہاں چسپاں کریں۔ ٹوکن صرف آپ کے آلے پر محفوظ ہوتا ہے۔",
+  harModelLabel: "ماڈل:", harModelWhisper: "قرآنی Whisper (چھوٹا)", harModelFast: "قرآنی FastConformer",
+  harRecord: "🎙️ ریکارڈ کریں اور جانچیں", harRecording: "⏹️ روکیں اور بھیجیں", harSending: "آواز ماڈل کو بھیجی جا رہی ہے…",
+  harHeardTitle: "ماڈل نے آپ کو یوں سنا:", harScore: "مصحف سے حرکات کی مطابقت: {n}٪",
+  harReviewTitle: "شیخ کے ساتھ جائزے کی جگہیں (یقینی غلطیاں نہیں):", harPerfect: "ماڈل کے مطابق حرکات مصحف سے مطابق ہیں۔",
+  harNoToken: "پہلے اپنا Hugging Face ٹوکن درج کریں۔", harError: "کچھ غلط ہوا: {msg}", harLoading: "ماڈل لوڈ ہو رہا ہے، دوبارہ کوشش…"
 },
 fr: {
   title: "Testeur de récitation coranique",
@@ -191,7 +227,19 @@ fr: {
   fbPerfect: "Votre récitation est correcte, bravo. Continuez à réviser.", fbScore: "Votre score est de {n} pour cent.",
   fbForgotPre: "Vous avez oublié le mot", fbSkippedPre: "Vous avez sauté le mot", fbSubPre: "Vous avez remplacé le mot", fbSubMid: "par",
   fbAyah: "dans le verset {ayah}", fbMore: "Et il y a {n} autres erreurs dans la liste.",
-  fbListen: "Écoutez la récitation correcte et répétez.", fbDoubtful: "Et il y a {n} mots à l'audition douteuse ; révisez-les avec un cheikh."
+  fbListen: "Écoutez la récitation correcte et répétez.", fbDoubtful: "Et il y a {n} mots à l'audition douteuse ; révisez-les avec un cheikh.",
+  tashkeelTitle: "Vérificateur de tashkeel (texte écrit)", tashkeelHint: "Écrivez les versets choisis avec le tashkeel comme vous les avez mémorisés (sans la basmala) ; nous comparons lettre par lettre avec le mushaf et marquons chaque haraka incorrecte. Ceci vérifie le texte écrit uniquement, pas la prononciation.",
+  tashkeelPlaceholder: "Écrivez les versets ici avec le tashkeel…", tashkeelCheck: "Vérifier le tashkeel", tashkeelScore: "Score de tashkeel : {n}%",
+  tashkeelPerfect: "Le tashkeel est entièrement correct, bravo.", tashkeelWrongHaraka: "Haraka incorrecte : vous avez écrit «{typed}», correct : «{correct}»",
+  tashkeelMissing: "Lettre manquante : «{unit}»", tashkeelExtra: "Lettres en trop : {units}", tashkeelEmpty: "Écrivez d'abord le texte, puis vérifiez.",
+  harTitle: "Vérification des harakat par la voix (expérimental)", harHint: "Utilise des modèles coraniques spécialisés qui produisent un texte vocalisé et le compare au mushaf. Résultats à titre de révision uniquement — le modèle peut se tromper et l'avis d'un cheikh reste nécessaire. L'audio est envoyé à Hugging Face pour transcription.",
+  harTokenLabel: "Jeton Hugging Face (gratuit) :", harTokenPh: "hf_...",
+  harTokenHint: "Créez un compte gratuit sur huggingface.co, puis dans Settings ← Access Tokens créez un jeton Read et collez-le ici. Le jeton est stocké uniquement sur votre appareil.",
+  harModelLabel: "Modèle :", harModelWhisper: "Whisper coranique (petit)", harModelFast: "FastConformer coranique",
+  harRecord: "🎙️ Enregistrer et vérifier", harRecording: "⏹️ Arrêter et envoyer", harSending: "Envoi de l'audio au modèle…",
+  harHeardTitle: "Le modèle vous a entendu ainsi :", harScore: "Correspondance des harakat avec le mushaf : {n}%",
+  harReviewTitle: "Passages à revoir avec un cheikh (erreurs non certaines) :", harPerfect: "Les harakat correspondent au mushaf selon le modèle.",
+  harNoToken: "Entrez d'abord votre jeton Hugging Face.", harError: "Un problème est survenu : {msg}", harLoading: "Le modèle se charge, nouvel essai…"
 },
 id: {
   title: "Penguji Hafalan Al-Qur'an",
@@ -235,7 +283,19 @@ id: {
   fbPerfect: "Bacaanmu benar, bagus. Teruslah murajaah.", fbScore: "Nilaimu {n} persen.",
   fbForgotPre: "Kamu lupa kata", fbSkippedPre: "Kamu melewatkan kata", fbSubPre: "Kamu menukar kata", fbSubMid: "dengan",
   fbAyah: "di ayat {ayah}", fbMore: "Dan ada {n} kesalahan lain di daftar.",
-  fbListen: "Dengarkan bacaan yang benar dan ulangi.", fbDoubtful: "Dan ada {n} kata yang pendengarannya ragu; periksa dengan ustaz."
+  fbListen: "Dengarkan bacaan yang benar dan ulangi.", fbDoubtful: "Dan ada {n} kata yang pendengarannya ragu; periksa dengan ustaz.",
+  tashkeelTitle: "Pemeriksa tashkeel (teks tertulis)", tashkeelHint: "Ketik ayat yang dipilih dengan tashkeel seperti yang kamu hafal (tanpa basmala); kami membandingkan huruf demi huruf dengan mushaf dan menandai setiap harakat yang salah. Ini hanya memeriksa teks tertulis, bukan pengucapan.",
+  tashkeelPlaceholder: "Ketik ayat di sini dengan tashkeel…", tashkeelCheck: "Periksa tashkeel", tashkeelScore: "Nilai tashkeel: {n}%",
+  tashkeelPerfect: "Tashkeel sepenuhnya benar, bagus.", tashkeelWrongHaraka: "Harakat salah: kamu menulis «{typed}», yang benar «{correct}»",
+  tashkeelMissing: "Huruf hilang: «{unit}»", tashkeelExtra: "Huruf berlebih: {units}", tashkeelEmpty: "Ketik teksnya dulu, lalu periksa.",
+  harTitle: "Pemeriksaan harakat dari suara (eksperimental)", harHint: "Menggunakan model Al-Qur'an khusus yang menghasilkan teks berharakat dan membandingkannya dengan mushaf. Hasil hanya untuk ditinjau — model bisa salah, dan tinjauan ustaz tetap diperlukan. Audio dikirim ke Hugging Face untuk ditranskripsikan.",
+  harTokenLabel: "Token Hugging Face (gratis):", harTokenPh: "hf_...",
+  harTokenHint: "Buat akun gratis di huggingface.co, lalu di Settings ← Access Tokens buat token Read dan tempel di sini. Token hanya disimpan di perangkatmu.",
+  harModelLabel: "Model:", harModelWhisper: "Whisper Qur'an (kecil)", harModelFast: "FastConformer Qur'an",
+  harRecord: "🎙️ Rekam dan periksa", harRecording: "⏹️ Berhenti dan kirim", harSending: "Mengirim audio ke model…",
+  harHeardTitle: "Model mendengarmu sebagai:", harScore: "Kecocokan harakat dengan mushaf: {n}%",
+  harReviewTitle: "Bagian untuk ditinjau bersama ustaz (bukan kesalahan pasti):", harPerfect: "Harakat cocok dengan mushaf menurut model.",
+  harNoToken: "Masukkan token Hugging Face dulu.", harError: "Terjadi masalah: {msg}", harLoading: "Model sedang dimuat, mencoba lagi…"
 },
 tr: {
   title: "Kur'an Ezber Testi",
@@ -279,7 +339,19 @@ tr: {
   fbPerfect: "Kıraatin doğru, aferin. Tekrar etmeye devam et.", fbScore: "Puanın yüzde {n}.",
   fbForgotPre: "Şu kelimeyi unuttun:", fbSkippedPre: "Şu kelimeyi atladın:", fbSubPre: "Şu kelimeyi değiştirdin:", fbSubMid: "yerine",
   fbAyah: "{ayah}. ayette", fbMore: "Ve listede {n} hata daha var.",
-  fbListen: "Doğru kıraati dinle ve tekrar et.", fbDoubtful: "Ve {n} kelimenin duyumu şüpheli; bir hocayla kontrol et."
+  fbListen: "Doğru kıraati dinle ve tekrar et.", fbDoubtful: "Ve {n} kelimenin duyumu şüpheli; bir hocayla kontrol et.",
+  tashkeelTitle: "Hareke kontrolü (yazılı metin)", tashkeelHint: "Seçili ayetleri ezberlediğin gibi harekeleriyle yaz (besmele olmadan); mushaf ile harf harf karşılaştırıp yanlış harekeleri işaretleriz. Bu yalnızca yazılı metni kontrol eder, telaffuzu değil.",
+  tashkeelPlaceholder: "Ayetleri harekeleriyle buraya yaz…", tashkeelCheck: "Harekeleri kontrol et", tashkeelScore: "Hareke puanı: %{n}",
+  tashkeelPerfect: "Harekeler tamamen doğru, aferin.", tashkeelWrongHaraka: "Yanlış hareke: «{typed}» yazdın, doğrusu «{correct}»",
+  tashkeelMissing: "Eksik harf: «{unit}»", tashkeelExtra: "Fazla harfler: {units}", tashkeelEmpty: "Önce metni yaz, sonra kontrol et.",
+  harTitle: "Sesten hareke kontrolü (deneysel)", harHint: "Harekeli metin üreten özel Kur'an modelleri kullanır ve mushaf ile karşılaştırır. Sonuçlar yalnızca gözden geçirme içindir — model hata yapabilir, hoca kontrolü yine gerekir. Ses, yazıya dökülmek üzere Hugging Face'e gönderilir.",
+  harTokenLabel: "Hugging Face anahtarı (ücretsiz):", harTokenPh: "hf_...",
+  harTokenHint: "huggingface.co adresinde ücretsiz hesap oluştur, sonra Settings ← Access Tokens bölümünden bir Read anahtarı oluşturup buraya yapıştır. Anahtar yalnızca cihazında saklanır.",
+  harModelLabel: "Model:", harModelWhisper: "Kur'an Whisper (küçük)", harModelFast: "Kur'an FastConformer",
+  harRecord: "🎙️ Kaydet ve kontrol et", harRecording: "⏹️ Durdur ve gönder", harSending: "Ses modele gönderiliyor…",
+  harHeardTitle: "Model seni şöyle duydu:", harScore: "Harekelerin mushaf ile uyumu: %{n}",
+  harReviewTitle: "Hocayla gözden geçirilecek yerler (kesin hata değil):", harPerfect: "Modele göre harekeler mushaf ile uyumlu.",
+  harNoToken: "Önce Hugging Face anahtarını gir.", harError: "Bir sorun oluştu: {msg}", harLoading: "Model yükleniyor, tekrar deneniyor…"
 }
 };
 const LOCALES = { ar: "ar-EG", en: "en-US", ur: "ur-PK", fr: "fr-FR", id: "id-ID", tr: "tr-TR" };
@@ -305,6 +377,7 @@ function applyLang() {
   document.title = t("title");
   document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
   document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  document.querySelectorAll("[data-i18n-ph]").forEach(el => { el.placeholder = t(el.dataset.i18nPh); });
   if (surahs.length) { buildSurahOptions(); onSurahChange(); }
   renderHistory();
 }
@@ -423,6 +496,214 @@ function lev(a, b) {
     }
   }
   return d[b.length];
+}
+
+/* ---------- Typed-text tashkeel checker ----------
+   Compares typed text against the mushaf letter by letter, harakat
+   included. This checks WRITTEN text only: speech recognition returns
+   undiacritized words, so spoken harakat cannot be verified yet
+   (future phase: a specialized diacritized Quran model). */
+const DIAC_RE = /[\u064B-\u065F]/;
+function toUnits(text) {
+  const units = [];
+  for (const ch of text || "") {
+    if (ch === "\u0640") continue;                          // tatweel
+    if (/[\u06D6-\u06ED\u06DD\u06DE]/.test(ch)) continue;   // waqf / annotation marks
+    if (ch === "\u0670") { units.push({ base: "ا", dia: "" }); continue; } // superscript alef = alef
+    if (/\s/.test(ch)) continue;
+    if (DIAC_RE.test(ch)) { if (units.length) units[units.length - 1].dia += ch; continue; }
+    units.push({ base: ch, dia: "" });
+  }
+  units.forEach(u => u.dia = [...u.dia].sort().join(""));
+  return units;
+}
+const normBase = c => c.replace(/[إأآٱ]/g, "ا").replace(/ى/g, "ي").replace(/ؤ/g, "و").replace(/ئ/g, "ي").replace(/ة/g, "ه");
+function checkTashkeel(expectedText, typedText) {
+  const E = toUnits(expectedText), T = toUnits(typedText);
+  const n = E.length, m = T.length;
+  const dp = Array.from({ length: n + 1 }, () => new Uint16Array(m + 1));
+  for (let i = n - 1; i >= 0; i--) for (let j = m - 1; j >= 0; j--)
+    dp[i][j] = normBase(E[i].base) === normBase(T[j].base) ? dp[i + 1][j + 1] + 1 : Math.max(dp[i + 1][j], dp[i][j + 1]);
+  const res = [], extra = [];
+  let i = 0, j = 0, ok = 0;
+  while (i < n && j < m) {
+    if (normBase(E[i].base) === normBase(T[j].base)) {
+      const good = E[i].dia === T[j].dia;
+      res.push({ unit: E[i], typed: T[j], st: good ? "ok" : "haraka" });
+      if (good) ok++;
+      i++; j++;
+    } else if (dp[i + 1][j] >= dp[i][j + 1]) { res.push({ unit: E[i], st: "missing" }); i++; }
+    else { extra.push(T[j]); j++; }
+  }
+  while (i < n) { res.push({ unit: E[i], st: "missing" }); i++; }
+  while (j < m) { extra.push(T[j]); j++; }
+  return { res, extra, score: n ? Math.round(100 * ok / n) : 0 };
+}
+const unitStr = u => u.base + u.dia;
+async function runTashkeelCheck() {
+  const typed = $("tashkeelInput").value.trim();
+  const box = $("tashkeelResult");
+  if (!typed) { box.innerHTML = `<p class="warn">${t("tashkeelEmpty")}</p>`; return; }
+  const data = await fetchRange(+$("surah").value, +$("fromAyah").value, +$("toAyah").value);
+  const expText = data.ayahs.map(a => a.text).join(" ");
+  const { res, extra, score } = checkTashkeel(expText, typed);
+  // Render the mushaf text word by word, coloring each letter unit.
+  let html = `<p class="score">${tf("tashkeelScore", { n: score })}</p><div class="mushaf">`;
+  let k = 0;
+  expText.split(/\s+/).filter(Boolean).forEach(w => {
+    const cnt = toUnits(w).length;
+    let spans = "";
+    for (let x = 0; x < cnt && k < res.length; x++, k++) {
+      const r = res[k];
+      spans += r.st === "ok" ? unitStr(r.unit)
+        : `<span class="${r.st === "haraka" ? "tk-bad" : "tk-miss"}">${unitStr(r.unit)}</span>`;
+    }
+    html += `<span class="w">${spans}</span> `;
+  });
+  html += "</div>";
+  const bad = res.filter(r => r.st !== "ok");
+  if (!bad.length && !extra.length) {
+    html += `<p>${t("tashkeelPerfect")}</p>`;
+  } else {
+    html += "<ul>";
+    bad.forEach(r => {
+      html += r.st === "haraka"
+        ? `<li>${tf("tashkeelWrongHaraka", { typed: unitStr(r.typed), correct: unitStr(r.unit) })}</li>`
+        : `<li>${tf("tashkeelMissing", { unit: unitStr(r.unit) })}</li>`;
+    });
+    if (extra.length) html += `<li>${tf("tashkeelExtra", { units: extra.map(unitStr).join(" ") })}</li>`;
+    html += "</ul>";
+  }
+  box.innerHTML = html;
+}
+
+/* ---------- Harakat check from voice (EXPERIMENTAL) ----------
+   Records the recitation, sends it to a specialized Quran ASR model on
+   Hugging Face (user's own free token), gets diacritized text back and
+   compares it with the mushaf using checkTashkeel. Differences are shown
+   as places to REVIEW with a sheikh, never as certain errors: the model
+   can mishear, especially on phone microphones. Audio leaves the device
+   to Hugging Face for transcription (stated in the UI). */
+function encodeWav16k(samples, sampleRate) {
+  // Downsample to 16 kHz mono PCM16 WAV (what both models expect).
+  const ratio = sampleRate / 16000;
+  const outLen = Math.floor(samples.length / ratio);
+  const out = new Float32Array(outLen);
+  for (let i = 0; i < outLen; i++) out[i] = samples[Math.floor(i * ratio)];
+  const buf = new ArrayBuffer(44 + outLen * 2);
+  const v = new DataView(buf);
+  const wstr = (o, s) => { for (let i = 0; i < s.length; i++) v.setUint8(o + i, s.charCodeAt(i)); };
+  wstr(0, "RIFF"); v.setUint32(4, 36 + outLen * 2, true); wstr(8, "WAVEfmt ");
+  v.setUint32(16, 16, true); v.setUint16(20, 1, true); v.setUint16(22, 1, true);
+  v.setUint32(24, 16000, true); v.setUint32(28, 32000, true); v.setUint16(32, 2, true); v.setUint16(34, 16, true);
+  wstr(36, "data"); v.setUint32(40, outLen * 2, true);
+  for (let i = 0; i < outLen; i++) {
+    const s = Math.max(-1, Math.min(1, out[i]));
+    v.setInt16(44 + i * 2, s < 0 ? s * 0x8000 : s * 0x7FFF, true);
+  }
+  return new Blob([buf], { type: "audio/wav" });
+}
+async function blobToWav16k(blob) {
+  const ctx = new (window.AudioContext || window.webkitAudioContext)();
+  const audio = await ctx.decodeAudioData(await blob.arrayBuffer());
+  const ch0 = audio.getChannelData(0);
+  let mono = ch0;
+  if (audio.numberOfChannels > 1) {
+    const ch1 = audio.getChannelData(1);
+    mono = new Float32Array(ch0.length);
+    for (let i = 0; i < ch0.length; i++) mono[i] = (ch0[i] + ch1[i]) / 2;
+  }
+  const wav = encodeWav16k(mono, audio.sampleRate);
+  ctx.close();
+  return wav;
+}
+async function hfTranscribe(model, token, wavBlob, statusEl) {
+  const url = `https://router.huggingface.co/hf-inference/models/${model}`;
+  for (let attempt = 0; attempt < 4; attempt++) {
+    const r = await fetch(url, {
+      method: "POST",
+      headers: { Authorization: `Bearer ${token}`, "Content-Type": "audio/wav" },
+      body: wavBlob,
+    });
+    if (r.status === 503) {  // model loading
+      let wait = 20;
+      try { const j = await r.json(); wait = Math.min(60, Math.ceil(j.estimated_time || 20)); } catch (_) {}
+      statusEl.textContent = t("harLoading");
+      await new Promise(res => setTimeout(res, wait * 1000));
+      continue;
+    }
+    if (!r.ok) {
+      let msg = `HTTP ${r.status}`;
+      try { const j = await r.json(); if (j.error) msg = typeof j.error === "string" ? j.error : JSON.stringify(j.error); } catch (_) {}
+      throw new Error(msg);
+    }
+    const j = await r.json();
+    if (j.error) throw new Error(typeof j.error === "string" ? j.error : JSON.stringify(j.error));
+    return (j.text || "").trim();
+  }
+  throw new Error("model loading timeout");
+}
+let harRecorder = null, harChunks = [];
+async function harToggleRecord() {
+  const btn = $("harRecord"), statusEl = $("harStatus"), box = $("harResult");
+  if (harRecorder && harRecorder.state === "recording") { harRecorder.stop(); return; }
+  const token = $("hfToken").value.trim();
+  if (!token) { statusEl.textContent = t("harNoToken"); return; }
+  localStorage.setItem("hf_token", token);
+  let stream;
+  try {
+    stream = await navigator.mediaDevices.getUserMedia({ audio: true });
+  } catch (e) { statusEl.textContent = tf("harError", { msg: e.message }); return; }
+  harChunks = [];
+  harRecorder = new MediaRecorder(stream);
+  harRecorder.ondataavailable = e => { if (e.data.size) harChunks.push(e.data); };
+  harRecorder.onstop = async () => {
+    stream.getTracks().forEach(tr => tr.stop());
+    btn.textContent = t("harRecord"); btn.disabled = true;
+    statusEl.textContent = t("harSending");
+    try {
+      const wav = await blobToWav16k(new Blob(harChunks, { type: harRecorder.mimeType || "audio/webm" }));
+      const heard = await hfTranscribe($("harModel").value, token, wav, statusEl);
+      const data = await fetchRange(+$("surah").value, +$("fromAyah").value, +$("toAyah").value);
+      const expText = data.ayahs.map(a => a.text).join(" ");
+      const { res, extra, score } = checkTashkeel(expText, heard);
+      let html = `<p><b>${t("harHeardTitle")}</b></p><div class="mushaf">${heard}</div>`;
+      html += `<p class="score">${tf("harScore", { n: score })}</p><div class="mushaf">`;
+      let k = 0;
+      expText.split(/\s+/).filter(Boolean).forEach(w => {
+        const cnt = toUnits(w).length;
+        let spans = "";
+        for (let x = 0; x < cnt && k < res.length; x++, k++) {
+          const r = res[k];
+          spans += r.st === "ok" ? unitStr(r.unit)
+            : `<span class="${r.st === "haraka" ? "tk-bad" : "tk-miss"}">${unitStr(r.unit)}</span>`;
+        }
+        html += `<span class="w">${spans}</span> `;
+      });
+      html += "</div>";
+      const bad = res.filter(r => r.st !== "ok");
+      if (!bad.length && !extra.length) {
+        html += `<p>${t("harPerfect")}</p>`;
+      } else {
+        html += `<p><b>${t("harReviewTitle")}</b></p><ul>`;
+        bad.forEach(r => {
+          html += r.st === "haraka"
+            ? `<li>${tf("tashkeelWrongHaraka", { typed: unitStr(r.typed), correct: unitStr(r.unit) })}</li>`
+            : `<li>${tf("tashkeelMissing", { unit: unitStr(r.unit) })}</li>`;
+        });
+        if (extra.length) html += `<li>${tf("tashkeelExtra", { units: extra.map(unitStr).join(" ") })}</li>`;
+        html += "</ul>";
+      }
+      box.innerHTML = html;
+      statusEl.textContent = "";
+    } catch (e) {
+      statusEl.textContent = tf("harError", { msg: e.message });
+    }
+    btn.disabled = false;
+  };
+  harRecorder.start();
+  btn.textContent = t("harRecording");
+  statusEl.textContent = "";
 }
 
 /* ---------- Data ----------
@@ -780,6 +1061,10 @@ $("stopBtn").addEventListener("pointerdown", () => { if (imamMode) pressTimer = 
 ["pointerup", "pointercancel", "pointerleave"].forEach(ev =>
   $("stopBtn").addEventListener(ev, () => clearTimeout(pressTimer)));
 $("againBtn").onclick = () => { $("result").hidden = true; window.scrollTo({ top: 0, behavior: "smooth" }); };
+$("tashkeelCheck").onclick = () => runTashkeelCheck();
+$("harRecord").onclick = () => harToggleRecord();
+$("hfToken").value = localStorage.getItem("hf_token") || "";
+$("hfToken").onchange = () => localStorage.setItem("hf_token", $("hfToken").value.trim());
 $("lang").onchange = e => {
   lang = e.target.value;
   try { localStorage.setItem("tasmee_lang", lang); } catch (_) {}

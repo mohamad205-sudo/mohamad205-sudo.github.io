@@ -83,6 +83,34 @@
     <div id="heardWords" class="heard"></div>
   </section>
 
+  <section id="tashkeel">
+    <h2 data-i18n="tashkeelTitle">فحص التشكيل (نص مكتوب)</h2>
+    <p data-i18n="tashkeelHint">اكتب الآيات المختارة بالتشكيل زي ما حافظها (من غير البسملة)، وهنقارنها حرف حرف بالمصحف ونعلّم على أي حركة غلط. ده فحص للنص المكتوب بس، مش للنطق.</p>
+    <textarea id="tashkeelInput" rows="4" dir="rtl" data-i18n-ph="tashkeelPlaceholder" placeholder="اكتب الآيات هنا بالتشكيل…"></textarea>
+    <div class="row">
+      <button id="tashkeelCheck" class="primary" data-i18n="tashkeelCheck">افحص التشكيل</button>
+    </div>
+    <div id="tashkeelResult"></div>
+  </section>
+
+  <section id="harakat">
+    <h2 data-i18n="harTitle">فحص الحركات من الصوت (تجريبي)</h2>
+    <p data-i18n="harHint">بيستخدم نماذج قرآنية متخصصة بتطلع النص بالتشكيل، وبيقارنها بالمصحف. النتائج للمراجعة بس — النموذج ممكن يغلط، ولازم مراجعة شيخ. الصوت بيتبعت لـ Hugging Face عشان يتحول لنص.</p>
+    <label><span data-i18n="harTokenLabel">مفتاح Hugging Face (مجاني):</span>
+      <input id="hfToken" type="password" autocomplete="off" data-i18n-ph="harTokenPh" placeholder="hf_..."></label>
+    <p class="info" data-i18n-html="harTokenHint">اعمل حساب مجاني على huggingface.co وبعدين من Settings ← Access Tokens اعمل مفتاح Read والصقه هنا. المفتاح بيتحفظ على جهازك بس.</p>
+    <label><span data-i18n="harModelLabel">النموذج:</span>
+      <select id="harModel">
+        <option value="MaddoggProduction/whisper-small-quran-lora-dataset-mix" data-i18n="harModelWhisper">Whisper قرآني (صغير)</option>
+        <option value="msyukriafifi/fastconformer-quran-ar" data-i18n="harModelFast">FastConformer قرآني</option>
+      </select></label>
+    <div class="row">
+      <button id="harRecord" class="primary" data-i18n="harRecord">🎙️ سجّل وافحص</button>
+    </div>
+    <p id="harStatus" class="info"></p>
+    <div id="harResult"></div>
+  </section>
+
   <section id="history">
     <h2 data-i18n="historyTitle">سجل الجلسات والتقدم</h2>
     <div id="progress"></div>
