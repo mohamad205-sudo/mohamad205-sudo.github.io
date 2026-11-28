@@ -14,6 +14,7 @@ const BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّ
 const $ = id => document.getElementById(id);
 
 let surahs = [], current = null, recognition = null, transcript = "", timerInt = null, startedAt = 0, imamMode = false;
+let starting = false, stopping = false, lastStopAt = 0;   // guards against double-taps
 
 /* ---------- Arabic normalization (comparison only; display text is never altered) ---------- */
 function normalize(s) {
@@ -141,16 +142,33 @@ async function loadLocalQuran() {
   return localQuran;
 }
 async function loadSurahs() {
+  // Fast path: the small metadata file (~19 KB) populates the surah list
+  // immediately; the full text (~1.6 MB) loads lazily in the background.
   try {
-    const q = await loadLocalQuran();
-    surahs = q.surahs.map(s => ({ ...s, numberOfAyahs: s.ayahs.length }));
+    const r = await fetch("surahs-meta.json");
+    if (!r.ok) throw new Error("meta missing");
+    surahs = (await r.json()).surahs;
   } catch (_) {
-    const r = await fetch(API + "/surah"); const j = await r.json();
-    surahs = j.data;
+    try {
+      const q = await loadLocalQuran();
+      surahs = q.surahs.map(s => ({ ...s, numberOfAyahs: s.ayahs.length }));
+    } catch (_) {
+      const r = await fetch(API + "/surah"); const j = await r.json();
+      surahs = j.data;
+    }
   }
   $("surah").innerHTML = surahs.map(s =>
     `<option value="${s.number}">${s.number}. ${s.name} — ${s.englishName} (${s.numberOfAyahs} آية)</option>`).join("");
   onSurahChange();
+  setReady(true);
+  // Prefetch the full text while the user picks a surah, so starting is instant.
+  const idle = window.requestIdleCallback || (cb => setTimeout(cb, 300));
+  idle(() => loadLocalQuran().catch(() => {}));
+}
+function setReady(ready) {
+  ["startBtn", "manualBtn", "imamBtn"].forEach(id => { const b = $(id); if (b) b.disabled = !ready; });
+  const sel = $("surah"); if (sel) sel.disabled = !ready;
+  document.body.classList.toggle("loading", !ready);
 }
 function onSurahChange() {
   const s = surahs[+$("surah").value - 1]; if (!s) return;
@@ -255,10 +273,14 @@ function imamFeed(text) { words(text).forEach(imamWord); }
 /* ---------- Speech recognition ---------- */
 function srSupported() { return "SpeechRecognition" in window || "webkitSpeechRecognition" in window; }
 async function startRecitation(imam) {
+  if (starting || recognition) return;             // already starting or reciting
+  if (Date.now() - lastStopAt < 1200) return;      // ignore taps right after a stop
+  starting = true;
   imamMode = !!imam; transcript = "";
   $("setup").hidden = true; $("result").hidden = true; $("manual").hidden = true; $("reciting").hidden = false;
   $("imamNote").hidden = !imamMode;
   $("liveInfo").textContent = imamMode ? "تصحيحات أثناء القراءة: 0" : "سمعت حتى الآن: 0 كلمة";
+  $("stopBtn").disabled = false;
   $("stopBtn").textContent = imamMode ? "⏹️ إنهاء الوضع وعرض التقرير (اضغط مطولاً)" : "⏹️ إيقاف وعرض النتيجة";
   startedAt = Date.now();
   timerInt = setInterval(() => {
@@ -296,13 +318,18 @@ async function startRecitation(imam) {
   recognition.onend = () => { if (!$("reciting").hidden) { try { recognition.start(); } catch (_) {} } };
   recognition.onerror = () => {};
   try { recognition.start(); } catch (_) {}
+  starting = false;
 }
 async function stopRecitation(silent) {
+  if (stopping) return;                            // one stop only, however many taps
+  stopping = true; lastStopAt = Date.now();
+  const btn = $("stopBtn");
+  btn.disabled = true; btn.textContent = "جاري الإيقاف…";
   clearInterval(timerInt);
   if (recognition) { recognition.onend = null; try { recognition.stop(); } catch (_) {} recognition = null; }
   try { speechSynthesis.cancel(); } catch (_) {}
   $("reciting").hidden = true;
-  if (silent) { $("setup").hidden = false; return; }
+  if (silent) { $("setup").hidden = false; stopping = false; starting = false; return; }
   const surah = +$("surah").value, from = +$("fromAyah").value, to = +$("toAyah").value;
   current = await fetchRange(surah, from, to);
   const { exp: expectedWords, ay: wordAyah } = expectedOf(current);
@@ -317,12 +344,19 @@ async function stopRecitation(silent) {
     doubtful: expectedWords.filter((_, i) => status[i] === "doubtful"),
     errors: errors.map(e => ({ word: expectedWords[e.i], type: e.type, heard: e.heard || null, ayah: wordAyah[e.i] })),
     corrections: imamMode && imam ? imam.corrections.slice() : [] });
+  stopping = false;
 }
 const arNum = n => n.toLocaleString("ar-EG");
 function renderResult(data, expWords, wordAyah, status, errors, score) {
   $("result").hidden = false; $("setup").hidden = false;
   $("score").textContent = `نتيجتك: ${score}٪`;
-  $("transcript").textContent = transcript || "(لم يُسمع نص — جرّب تقرب من الميكروفون)";
+  // The words exactly as heard from the reciter, shown separately from the
+  // mushaf above so he can see what he actually said. Neutral display:
+  // nothing here is marked as an error (errors live in the mushaf display).
+  const heard = transcript.trim().split(/\s+/).filter(Boolean);
+  $("heardWords").innerHTML = heard.length
+    ? heard.map(w => `<span class="hw">${w}</span>`).join(" ")
+    : "(لم يُسمع نص — جرّب تقرب من الميكروفون)";
   let html = data.basmala ? `<span class="basmala">${data.basmala}</span>` : "";
   let wi = 0;
   data.ayahs.forEach(a => {
@@ -422,8 +456,13 @@ $("surah").onchange = onSurahChange;
 $("startBtn").onclick = () => startRecitation(false);
 $("imamBtn").onclick = () => startRecitation(true);
 let pressTimer = null;
+// Normal mode: a single click stops (click is the most reliable tap event
+// on mobile browsers). Imam mode keeps the deliberate long-press so prayer
+// is never ended by an accidental tap.
+$("stopBtn").addEventListener("click", () => { if (!imamMode) stopRecitation(false); });
 $("stopBtn").addEventListener("pointerdown", () => { if (imamMode) pressTimer = setTimeout(() => stopRecitation(false), 1200); });
-$("stopBtn").addEventListener("pointerup", () => { if (!imamMode) stopRecitation(false); clearTimeout(pressTimer); });
+["pointerup", "pointercancel", "pointerleave"].forEach(ev =>
+  $("stopBtn").addEventListener(ev, () => clearTimeout(pressTimer)));
 $("againBtn").onclick = () => { $("result").hidden = true; window.scrollTo({ top: 0, behavior: "smooth" }); };
 $("lang").onchange = e => {
   const en = e.target.value === "en";

@@ -6,7 +6,7 @@
 <title>مختبر التسميع القرآني — نسخة الويب</title>
 <link rel="stylesheet" href="style.css">
 </head>
-<body>
+<body class="loading">
 <header>
   <h1>مختبر التسميع القرآني</h1>
   <p class="sub">راجع حفظك زي ما بتسمع على الشيخ — المصحف مختفي لحد ما تخلص</p>
@@ -27,15 +27,15 @@
   <section id="setup">
     <h2>اختر السورة والنطاق</h2>
     <div class="row">
-      <label>السورة: <select id="surah"></select></label>
+      <label>السورة: <select id="surah" disabled><option>جاري تحميل السور…</option></select></label>
       <label>من آية: <input id="fromAyah" type="number" min="1" value="1"></label>
       <label>إلى آية: <input id="toAyah" type="number" min="1" value="7"></label>
     </div>
     <p id="surahInfo" class="info"></p>
     <div class="row">
-      <button id="startBtn" class="primary">🎙️ بدء التسميع</button>
-      <button id="manualBtn">تسميع يدوي (من غير ميكروفون)</button>
-      <button id="imamBtn">وضع الإمام (تصحيح تلقائي أثناء القراءة — تجريبي)</button>
+      <button id="startBtn" class="primary" disabled>🎙️ بدء التسميع</button>
+      <button id="manualBtn" disabled>تسميع يدوي (من غير ميكروفون)</button>
+      <button id="imamBtn" disabled>وضع الإمام (تصحيح تلقائي أثناء القراءة — تجريبي)</button>
     </div>
     <p id="srWarn" class="warn" hidden></p>
   </section>
@@ -65,12 +65,15 @@
     <div id="mushaf" class="mushaf"></div>
     <div id="errorList" class="errlist"></div>
     <p class="info">أنواع الأخطاء: <b>نسيان</b> = كلمة أو كلمتين اتنسوا، <b>تجاوز</b> = تخطيت جزء أطول وكملت، <b>تبديل</b> = قلت كلمة مكان كلمة. الأصفر = مشكوك في سماعها (ممكن تكون صحيحة والميكروفون مسمعش كويس).</p>
+    <p class="warn">تنبيه مهم: النص المعروض هو نص المصحف العثماني كما هو بالتشكيل من غير أي تغيير. الأداة دي بتتحقق من الكلمات بس (نسيان/تجاوز/تبديل)، ومش بتقدر تتحقق من التشكيل والتجويد — مراجعة التشكيل والنطق الدقيق تكون مع شيخ مقرئ.</p>
     <div class="row">
       <button id="playAudio">🔊 سماع التلاوة الصحيحة</button>
       <button id="speakFeedback">🗣️ تصحيح صوتي (صوت ذكاء اصطناعي)</button>
       <button id="againBtn">تسميع جديد</button>
     </div>
-    <details><summary>النص اللي اتسمع منك</summary><p id="transcript"></p></details>
+    <h3>الكلمات زي ما قلتها</h3>
+    <p class="info">دي الكلمات اللي سمعها التعرف على الصوت منك، منفصلة عن المصحف اللي فوق، عشان تعرف قلت إيه بالظبط. (التعرف على الصوت بيرجع الكلمات من غير تشكيل.)</p>
+    <div id="heardWords" class="heard"></div>
   </section>
 
   <section id="history">

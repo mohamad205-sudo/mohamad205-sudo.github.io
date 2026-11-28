@@ -5,7 +5,7 @@ h1 { margin-bottom: 4px; color: #14532d; }
 .sub { color: #555; margin-top: 0; }
 section { background: #fff; border: 1px solid #e3dcc8; border-radius: 12px; padding: 16px; margin-bottom: 16px; }
 .row { display: flex; flex-wrap: wrap; gap: 10px; align-items: center; margin: 10px 0; }
-button { padding: 10px 16px; border-radius: 8px; border: 1px solid #999; background: #fff; cursor: pointer; font-size: 15px; }
+button { padding: 10px 16px; border-radius: 8px; border: 1px solid #999; background: #fff; cursor: pointer; font-size: 15px; touch-action: manipulation; }
 button.primary { background: #14532d; color: #fff; border-color: #14532d; }
 button.danger { background: #b91c1c; color: #fff; border-color: #b91c1c; }
 select, input { padding: 8px; border-radius: 6px; border: 1px solid #bbb; font-size: 15px; }
@@ -29,3 +29,11 @@ footer { color: #666; font-size: 13px; }
 .errlist li { margin: 5px 0; font-size: 16px; }
 .errlist .ok { color: #14532d; font-weight: bold; }
 #liveInfo { font-size: 17px; font-weight: bold; color: #14532d; }
+/* Words-as-heard chips: neutral, separate from the mushaf display. */
+.heard { background: #f3f6f0; border: 1px solid #d8e2cf; border-radius: 10px; padding: 14px; line-height: 2.2; }
+.heard .hw { display: inline-block; background: #fff; border: 1px solid #c9d6bd; border-radius: 6px; padding: 0 8px; margin: 2px; font-size: 20px; }
+/* Skeleton loading state: shown until the surah list is ready. */
+body.loading #setup { opacity: .65; }
+body.loading #surah { animation: pulse 1.2s ease-in-out infinite; }
+@keyframes pulse { 0%, 100% { opacity: 1; } 50% { opacity: .45; } }
+button:disabled { opacity: .55; cursor: wait; }
