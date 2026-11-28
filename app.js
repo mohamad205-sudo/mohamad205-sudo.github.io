@@ -13,6 +13,302 @@ const AUDIO = "https://cdn.islamic.network/quran/audio/128/ar.alafasy/";
 const BASMALA = "بِسْمِ ٱللَّهِ ٱلرَّحْمَٰنِ ٱلرَّحِيمِ";
 const $ = id => document.getElementById(id);
 
+/* ---------- i18n: full UI translation in 6 languages.
+   The Quran text itself always stays Arabic (verbatim Uthmani, unchanged);
+   only interface text and surah names follow the selected language. ---------- */
+const STRINGS = {
+ar: {
+  title: "مختبر التسميع القرآني",
+  subtitle: "راجع حفظك زي ما بتسمع على الشيخ — المصحف مختفي لحد ما تخلص",
+  langLabel: "اللغة:", profileLabel: "مستوى التسامح:",
+  profileNative: "ناطق بالعربية (تدقيق أعلى)", profileLearner: "متعلم غير عربي (تسامح أكبر)",
+  setupTitle: "اختر السورة والنطاق", surahLabel: "السورة:", loadingSurahs: "جاري تحميل السور…",
+  fromAyah: "من آية:", toAyah: "إلى آية:",
+  startBtn: "🎙️ بدء التسميع", manualBtn: "تسميع يدوي (من غير ميكروفون)",
+  imamBtn: "وضع الإمام (تصحيح تلقائي أثناء القراءة — تجريبي)",
+  recitingTitle: "جاري التسميع… المصحف مختفي",
+  recitingHint: "سمّع من حفظك. النص مش ظاهر عشان تقيم نفسك بصدق.",
+  stopBtn: "⏹️ إيقاف وعرض النتيجة", stopBtnImam: "⏹️ إنهاء الوضع وعرض التقرير (اضغط مطولاً)",
+  stopping: "جاري الإيقاف…",
+  imamNote: "وضع الإمام (تجريبي): التصحيح بيتم تلقائياً أثناء القراءة للخطأ الواضح المؤكد بس، ومش بيتدخل أبداً في السكوت لأخذ النفس، وبيتجاهل الأصوات المحيطة. جرّبه بره الصلاة الأول، وخلي شيخ يراجعه قبل أي استخدام في صلاة حقيقية. للإنهاء اضغط مطولاً على زر الإيقاف.",
+  manualTitle: "تسميع يدوي",
+  manualHint: "اسمع التلاوة الصحيحة، سمّع لنفسك، وبعدين اظهر النص وعلّم على الكلمات: دوس على الكلمة للتنقل بين صحيحة ← مشكوك فيها ← منسية.",
+  manualReveal: "إظهار النص للتعليم", manualDone: "حفظ النتيجة",
+  resultTitle: "النتيجة",
+  errTypesNote: "أنواع الأخطاء: <b>نسيان</b> = كلمة أو كلمتين اتنسوا، <b>تجاوز</b> = تخطيت جزء أطول وكملت، <b>تبديل</b> = قلت كلمة مكان كلمة. الأصفر = مشكوك في سماعها (ممكن تكون صحيحة والميكروفون مسمعش كويس).",
+  tashkeelNote: "تنبيه مهم: النص المعروض هو نص المصحف العثماني كما هو بالتشكيل من غير أي تغيير. الأداة دي بتتحقق من الكلمات بس (نسيان/تجاوز/تبديل)، ومش بتقدر تتحقق من التشكيل والتجويد — مراجعة التشكيل والنطق الدقيق تكون مع شيخ مقرئ.",
+  playAudio: "🔊 سماع التلاوة الصحيحة", speakFeedbackBtn: "🗣️ تصحيح صوتي (صوت ذكاء اصطناعي)", againBtn: "تسميع جديد",
+  heardTitle: "الكلمات زي ما قلتها",
+  heardHint: "دي الكلمات اللي سمعها التعرف على الصوت منك، منفصلة عن المصحف اللي فوق، عشان تعرف قلت إيه بالظبط. (التعرف على الصوت بيرجع الكلمات من غير تشكيل.)",
+  historyTitle: "سجل الجلسات والتقدم",
+  footer1: "وسيلة مراجعة ومذاكرة فقط، لا تغني عن شيخ مقرئ ولا تصلح للإجازة. التعرف على الصوت ممكن يغلط.",
+  footer2: "نص القرآن العثماني: Tanzil Project (tanzil.net) عبر AlQuran Cloud — CC BY 3.0، من غير أي تغيير في النص. التلاوة: مشاري راشد العفاسي عبر Islamic Network CDN. رواية حفص فقط في هذه النسخة.",
+  footer3: "هذه النسخة بلا إعلانات وبلا دفع. خطة الربح المستقبلية لنسخة المتاجر: مجانية للمستخدم، من إعلانات مفلترة حلال فقط (محظورة أثناء التسميع والصلاة) أو تبرعات اختيارية أو رعاية مؤسسات أو لوحات معلمين للمدارس.",
+  heardSoFar: "سمعت حتى الآن: {n} كلمة", correctionsSoFar: "تصحيحات أثناء القراءة: {n}", lastCorrection: "آخر تصحيح: {text}",
+  srWarnStart: "متصفحك لا يدعم التعرف على الصوت. جرّب Chrome أو Edge، أو استخدم التسميع اليدوي.",
+  srWarnInit: "تنبيه: متصفحك لا يدعم التعرف على الصوت (جرّب Chrome أو Edge). التسميع اليدوي متاح.",
+  scoreText: "نتيجتك: {n}٪", heardEmpty: "(لم يُسمع نص — جرّب تقرب من الميكروفون)",
+  errorsTitle: "أخطاؤك ونوع كل خطأ",
+  noErrors: "لا توجد أخطاء واضحة. الكلمات الصفراء (إن وجدت) مشكوك في سماعها فقط.",
+  errForgot: "نسيان", errSkipped: "تجاوز", errSubstituted: "تبديل",
+  subItem: "قلت «{heard}» مكان «{word}» — آية {ayah}", errItem: "«{word}» — آية {ayah}",
+  correctionsTitle: "تصحيحات تمت أثناء القراءة",
+  ayah: "آية", meccan: "مكية", medinan: "مدنية",
+  noSessions: "لا جلسات بعد", progressLine: "{name}: {n} جلسة، الأفضل {best}٪",
+  manualSaved: "اتحفظت نتيجتك: {n}٪", pct: "٪",
+  fbPerfect: "قراءتك صحيحة، أحسنت. واصل المراجعة.", fbScore: "نتيجتك {n} بالمئة.",
+  fbForgotPre: "نسيت كلمة", fbSkippedPre: "تجاوزت كلمة", fbSubPre: "بدّلت كلمة", fbSubMid: "فقلت",
+  fbAyah: "في الآية {ayah}", fbMore: "وهناك {n} أخطاء أخرى في القائمة.",
+  fbListen: "اسمع التلاوة الصحيحة وكرر.", fbDoubtful: "وفيه {n} كلمات مشكوك في سماعها، راجعها مع شيخ."
+},
+en: {
+  title: "Quran Recitation Tester",
+  subtitle: "Review your memorization like reciting to a sheikh — the mushaf stays hidden until you finish",
+  langLabel: "Language:", profileLabel: "Tolerance level:",
+  profileNative: "Native Arabic speaker (stricter)", profileLearner: "Non-Arab learner (more tolerance)",
+  setupTitle: "Choose surah and range", surahLabel: "Surah:", loadingSurahs: "Loading surahs…",
+  fromAyah: "From ayah:", toAyah: "To ayah:",
+  startBtn: "🎙️ Start recitation", manualBtn: "Manual recitation (no microphone)",
+  imamBtn: "Imam mode (auto-correction while reciting — experimental)",
+  recitingTitle: "Reciting… the mushaf is hidden",
+  recitingHint: "Recite from memory. The text is hidden so you can judge yourself honestly.",
+  stopBtn: "⏹️ Stop and show result", stopBtnImam: "⏹️ End mode and show report (long-press)",
+  stopping: "Stopping…",
+  imamNote: "Imam mode (experimental): correction happens automatically during recitation only for a clear, confirmed error. It never intervenes during a pause for breath, and it ignores surrounding sounds. Test it outside prayer first, and have a sheikh review it before any real prayer use. To end, long-press the stop button.",
+  manualTitle: "Manual recitation",
+  manualHint: "Listen to the correct recitation, recite to yourself, then reveal the text and mark the words: tap a word to cycle correct ← doubtful ← forgotten.",
+  manualReveal: "Reveal text for marking", manualDone: "Save result",
+  resultTitle: "Result",
+  errTypesNote: "Error types: <b>Forgotten</b> = one or two words forgotten, <b>Skipped</b> = you jumped over a longer stretch and continued, <b>Substituted</b> = you said a different word in place of the correct one. Yellow = doubtful hearing (it may be correct and the microphone didn't hear well).",
+  tashkeelNote: "Important: the displayed text is the Uthmani mushaf text exactly as it is, with full tashkeel, unchanged. This tool only checks words (forgotten/skipped/substituted); it cannot verify tashkeel or tajweed — review of tashkeel and precise pronunciation should be with a qualified sheikh.",
+  playAudio: "🔊 Listen to the correct recitation", speakFeedbackBtn: "🗣️ Audio correction (AI voice)", againBtn: "New recitation",
+  heardTitle: "The words as you said them",
+  heardHint: "These are the words speech recognition heard from you, shown separately from the mushaf above so you can see exactly what you said. (Speech recognition returns words without tashkeel.)",
+  historyTitle: "Session history and progress",
+  footer1: "A review and study aid only; it does not replace a qualified sheikh and is not valid for ijazah. Speech recognition can make mistakes.",
+  footer2: "Uthmani Quran text: Tanzil Project (tanzil.net) via AlQuran Cloud — CC BY 3.0, text unchanged. Recitation: Mishary Rashid Alafasy via Islamic Network CDN. Hafs narration only in this version.",
+  footer3: "This version has no ads and no payment. Future monetization plan for the store version: free for users, from filtered halal ads only (never during recitation or prayer), optional donations, institutional sponsorship, or teacher dashboards for schools.",
+  heardSoFar: "Heard so far: {n} words", correctionsSoFar: "Corrections during recitation: {n}", lastCorrection: "last correction: {text}",
+  srWarnStart: "Your browser does not support speech recognition. Try Chrome or Edge, or use manual recitation.",
+  srWarnInit: "Note: your browser does not support speech recognition (try Chrome or Edge). Manual recitation is available.",
+  scoreText: "Your score: {n}%", heardEmpty: "(No speech heard — try moving closer to the microphone)",
+  errorsTitle: "Your errors and their types",
+  noErrors: "No clear errors. Yellow words (if any) are only doubtful hearings.",
+  errForgot: "Forgotten", errSkipped: "Skipped", errSubstituted: "Substituted",
+  subItem: "You said «{heard}» instead of «{word}» — ayah {ayah}", errItem: "«{word}» — ayah {ayah}",
+  correctionsTitle: "Corrections made during recitation",
+  ayah: "ayah", meccan: "Meccan", medinan: "Medinan",
+  noSessions: "No sessions yet", progressLine: "{name}: {n} sessions, best {best}%",
+  manualSaved: "Your result was saved: {n}%", pct: "%",
+  fbPerfect: "Your recitation is correct, well done. Keep reviewing.", fbScore: "Your score is {n} percent.",
+  fbForgotPre: "You forgot the word", fbSkippedPre: "You skipped the word", fbSubPre: "You substituted the word", fbSubMid: "and said",
+  fbAyah: "in ayah {ayah}", fbMore: "And there are {n} more errors in the list.",
+  fbListen: "Listen to the correct recitation and repeat.", fbDoubtful: "And there are {n} words with doubtful hearing; review them with a sheikh."
+},
+ur: {
+  title: "قرآن سنانے کی جانچ",
+  subtitle: "اپنا حفظ ایسے دہرائیں جیسے شیخ کو سنا رہے ہوں — مصحف آخر تک چھپا رہتا ہے",
+  langLabel: "زبان:", profileLabel: "رواداری کی سطح:",
+  profileNative: "عربی بولنے والا (زیادہ سخت جانچ)", profileLearner: "غیر عرب سیکھنے والا (زیادہ رعایت)",
+  setupTitle: "سورہ اور حد منتخب کریں", surahLabel: "سورہ:", loadingSurahs: "سورتیں لوڈ ہو رہی ہیں…",
+  fromAyah: "آیت سے:", toAyah: "آیت تک:",
+  startBtn: "🎙️ سنانا شروع کریں", manualBtn: "دستی سنانا (مائیکروفون کے بغیر)",
+  imamBtn: "امام موڈ (تلاوت کے دوران خودکار اصلاح — تجرباتی)",
+  recitingTitle: "سنا رہے ہیں… مصحف چھپا ہے",
+  recitingHint: "حفظ سے سنائیں۔ متن چھپا ہے تاکہ آپ خود کو ایمانداری سے جانچ سکیں۔",
+  stopBtn: "⏹️ روکیں اور نتیجہ دیکھیں", stopBtnImam: "⏹️ موڈ ختم کریں اور رپورٹ دیکھیں (دیر تک دبائیں)",
+  stopping: "روکا جا رہا ہے…",
+  imamNote: "امام موڈ (تجرباتی): اصلاح تلاوت کے دوران خودکار ہوتی ہے، صرف واضح اور تصدیق شدہ غلطی پر۔ یہ سانس لینے کے وقفے میں کبھی مداخلت نہیں کرتا اور آس پاس کی آوازوں کو نظر انداز کرتا ہے۔ پہلے نماز سے باہر آزمائیں اور کسی شیخ سے جائزہ کروائیں۔ ختم کرنے کے لیے روکنے والے بٹن کو دیر تک دبائیں۔",
+  manualTitle: "دستی سنانا",
+  manualHint: "درست تلاوت سنیں، خود کو سنائیں، پھر متن ظاہر کر کے الفاظ پر نشان لگائیں: لفظ پر دبائیں تو درست ← مشکوک ← بھولا ہوا بدلتا ہے۔",
+  manualReveal: "نشان لگانے کے لیے متن دکھائیں", manualDone: "نتیجہ محفوظ کریں",
+  resultTitle: "نتیجہ",
+  errTypesNote: "غلطیوں کی اقسام: <b>بھولنا</b> = ایک یا دو الفاظ بھول گئے، <b>چھوڑنا</b> = لمبا حصہ چھوڑ کر آگے بڑھ گئے، <b>بدلنا</b> = درست لفظ کی جگہ دوسرا لفظ کہا۔ پیلا = سننے میں مشکوک (ممکن ہے درست ہو اور مائیک نے ٹھیک نہ سنا ہو)۔",
+  tashkeelNote: "اہم نوٹ: دکھایا گیا متن عثمانی مصحف کا متن ہے، مکمل تشكيل کے ساتھ، بغیر کسی تبدیلی کے۔ یہ آلہ صرف الفاظ جانچتا ہے (بھولنا/چھوڑنا/بدلنا)؛ یہ تشكيل یا تجوید کی جانچ نہیں کر سکتا — تشكيل اور درست تلفظ کا جائزہ کسی مستند شیخ سے کروائیں۔",
+  playAudio: "🔊 درست تلاوت سنیں", speakFeedbackBtn: "🗣️ صوتی اصلاح (مصنوعی ذہانت کی آواز)", againBtn: "نیا سنانا",
+  heardTitle: "الفاظ جیسے آپ نے کہے",
+  heardHint: "یہ وہ الفاظ ہیں جو آواز کی شناخت نے آپ سے سنے، اوپر والے مصحف سے الگ دکھائے گئے ہیں تاکہ آپ دیکھ سکیں کہ آپ نے اصل میں کیا کہا۔ (آواز کی شناخت الفاظ بغیر تشكيل کے واپس کرتی ہے۔)",
+  historyTitle: "نشستوں کی تاریخ اور پیش رفت",
+  footer1: "یہ صرف دہرانے اور مطالعے کا ذریعہ ہے؛ یہ مستند شیخ کا متبادل نہیں اور اجازے کے لیے درست نہیں۔ آواز کی شناخت غلطی کر سکتی ہے۔",
+  footer2: "عثمانی قرآنی متن: Tanzil Project (tanzil.net) بذریعہ AlQuran Cloud — CC BY 3.0، متن بغیر تبدیلی کے۔ تلاوت: مشاری راشد العفاسی بذریعہ Islamic Network CDN۔ اس نسخے میں صرف حفص روایت ہے۔",
+  footer3: "اس نسخے میں نہ اشتہارات ہیں نہ ادائیگی۔ اسٹور نسخے کا مستقبل کا منصوبہ: صارف کے لیے مفت، صرف فلٹر شدہ حلال اشتہارات سے (سنانے یا نماز کے دوران کبھی نہیں)، اختیاری عطیات، اداروں کی سرپرستی، یا اسکولوں کے لیے اساتذہ کے ڈیش بورڈ۔",
+  heardSoFar: "اب تک سنے گئے: {n} الفاظ", correctionsSoFar: "تلاوت کے دوران اصلاحات: {n}", lastCorrection: "آخری اصلاح: {text}",
+  srWarnStart: "آپ کا براؤزر آواز کی شناخت کی حمایت نہیں کرتا۔ Chrome یا Edge آزمائیں، یا دستی سنانا استعمال کریں۔",
+  srWarnInit: "نوٹ: آپ کا براؤزر آواز کی شناخت کی حمایت نہیں کرتا (Chrome یا Edge آزمائیں)۔ دستی سنانا دستیاب ہے۔",
+  scoreText: "آپ کا اسکور: {n}٪", heardEmpty: "(کوئی آواز نہیں سنی گئی — مائیکروفون کے قریب ہونے کی کوشش کریں)",
+  errorsTitle: "آپ کی غلطیاں اور ان کی اقسام",
+  noErrors: "کوئی واضح غلطی نہیں۔ پیلے الفاظ (اگر ہوں) صرف سننے میں مشکوک ہیں۔",
+  errForgot: "بھولنا", errSkipped: "چھوڑنا", errSubstituted: "بدلنا",
+  subItem: "آپ نے «{word}» کی جگہ «{heard}» کہا — آیت {ayah}", errItem: "«{word}» — آیت {ayah}",
+  correctionsTitle: "تلاوت کے دوران کی گئی اصلاحات",
+  ayah: "آیت", meccan: "مکی", medinan: "مدنی",
+  noSessions: "ابھی کوئی نشست نہیں", progressLine: "{name}: {n} نشستیں، بہترین {best}٪",
+  manualSaved: "آپ کا نتیجہ محفوظ ہو گیا: {n}٪", pct: "٪",
+  fbPerfect: "آپ کی تلاوت درست ہے، شاباش۔ دہراتے رہیں۔", fbScore: "آپ کا اسکور {n} فیصد ہے۔",
+  fbForgotPre: "آپ لفظ بھول گئے", fbSkippedPre: "آپ نے لفظ چھوڑ دیا", fbSubPre: "آپ نے لفظ بدل دیا", fbSubMid: "اور کہا",
+  fbAyah: "آیت {ayah} میں", fbMore: "اور فہرست میں {n} مزید غلطیاں ہیں۔",
+  fbListen: "درست تلاوت سنیں اور دہرائیں۔", fbDoubtful: "اور {n} الفاظ سننے میں مشکوک ہیں؛ کسی شیخ سے جائزہ کروائیں۔"
+},
+fr: {
+  title: "Testeur de récitation coranique",
+  subtitle: "Révisez votre mémorisation comme devant un cheikh — le mushaf reste caché jusqu'à la fin",
+  langLabel: "Langue :", profileLabel: "Niveau de tolérance :",
+  profileNative: "Arabophone (plus strict)", profileLearner: "Apprenant non arabe (plus de tolérance)",
+  setupTitle: "Choisissez la sourate et l'intervalle", surahLabel: "Sourate :", loadingSurahs: "Chargement des sourates…",
+  fromAyah: "Du verset :", toAyah: "Au verset :",
+  startBtn: "🎙️ Commencer la récitation", manualBtn: "Récitation manuelle (sans micro)",
+  imamBtn: "Mode imam (correction automatique pendant la récitation — expérimental)",
+  recitingTitle: "Récitation en cours… le mushaf est caché",
+  recitingHint: "Récitez de mémoire. Le texte est caché pour vous évaluer honnêtement.",
+  stopBtn: "⏹️ Arrêter et voir le résultat", stopBtnImam: "⏹️ Terminer le mode et voir le rapport (appui long)",
+  stopping: "Arrêt en cours…",
+  imamNote: "Mode imam (expérimental) : la correction se fait automatiquement pendant la récitation, uniquement pour une erreur claire et confirmée. Elle n'intervient jamais pendant une pause pour respirer et ignore les sons environnants. Testez-le d'abord hors prière et faites-le vérifier par un cheikh avant tout usage en prière réelle. Pour terminer, appuyez longuement sur le bouton d'arrêt.",
+  manualTitle: "Récitation manuelle",
+  manualHint: "Écoutez la récitation correcte, récitez pour vous-même, puis affichez le texte et marquez les mots : touchez un mot pour alterner correct ← douteux ← oublié.",
+  manualReveal: "Afficher le texte pour marquer", manualDone: "Enregistrer le résultat",
+  resultTitle: "Résultat",
+  errTypesNote: "Types d'erreurs : <b>Oubli</b> = un ou deux mots oubliés, <b>Saut</b> = vous avez sauté un passage plus long et continué, <b>Substitution</b> = vous avez dit un autre mot à la place du bon. Jaune = audition douteuse (peut être correct, le micro n'a pas bien entendu).",
+  tashkeelNote: "Important : le texte affiché est le texte du mushaf uthmani tel quel, avec le tashkeel complet, sans aucun changement. Cet outil ne vérifie que les mots (oubli/saut/substitution) ; il ne peut pas vérifier le tashkeel ni le tajwid — la révision du tashkeel et de la prononciation précise doit se faire avec un cheikh qualifié.",
+  playAudio: "🔊 Écouter la récitation correcte", speakFeedbackBtn: "🗣️ Correction audio (voix IA)", againBtn: "Nouvelle récitation",
+  heardTitle: "Les mots tels que vous les avez dits",
+  heardHint: "Ce sont les mots que la reconnaissance vocale a entendus de vous, affichés séparément du mushaf ci-dessus pour que vous voyiez exactement ce que vous avez dit. (La reconnaissance vocale renvoie les mots sans tashkeel.)",
+  historyTitle: "Historique des sessions et progression",
+  footer1: "Aide à la révision et à l'étude uniquement ; ne remplace pas un cheikh qualifié et n'est pas valable pour une ijaza. La reconnaissance vocale peut se tromper.",
+  footer2: "Texte coranique uthmani : Tanzil Project (tanzil.net) via AlQuran Cloud — CC BY 3.0, texte inchangé. Récitation : Mishary Rashid Alafasy via Islamic Network CDN. Riwaya Hafs uniquement dans cette version.",
+  footer3: "Cette version est sans publicité et sans paiement. Plan futur pour la version store : gratuit pour l'utilisateur, financé uniquement par des publicités halal filtrées (jamais pendant la récitation ou la prière), des dons facultatifs, le parrainage d'institutions ou des tableaux de bord pour enseignants.",
+  heardSoFar: "Entendu jusqu'ici : {n} mots", correctionsSoFar: "Corrections pendant la récitation : {n}", lastCorrection: "dernière correction : {text}",
+  srWarnStart: "Votre navigateur ne prend pas en charge la reconnaissance vocale. Essayez Chrome ou Edge, ou utilisez la récitation manuelle.",
+  srWarnInit: "Note : votre navigateur ne prend pas en charge la reconnaissance vocale (essayez Chrome ou Edge). La récitation manuelle est disponible.",
+  scoreText: "Votre score : {n}%", heardEmpty: "(Aucune voix entendue — essayez de vous rapprocher du micro)",
+  errorsTitle: "Vos erreurs et leurs types",
+  noErrors: "Aucune erreur claire. Les mots jaunes (s'il y en a) sont seulement des auditions douteuses.",
+  errForgot: "Oubli", errSkipped: "Saut", errSubstituted: "Substitution",
+  subItem: "Vous avez dit « {heard} » au lieu de « {word} » — verset {ayah}", errItem: "« {word} » — verset {ayah}",
+  correctionsTitle: "Corrections faites pendant la récitation",
+  ayah: "verset", meccan: "mecquoise", medinan: "médinoise",
+  noSessions: "Aucune session pour l'instant", progressLine: "{name} : {n} sessions, meilleur {best}%",
+  manualSaved: "Votre résultat a été enregistré : {n}%", pct: "%",
+  fbPerfect: "Votre récitation est correcte, bravo. Continuez à réviser.", fbScore: "Votre score est de {n} pour cent.",
+  fbForgotPre: "Vous avez oublié le mot", fbSkippedPre: "Vous avez sauté le mot", fbSubPre: "Vous avez remplacé le mot", fbSubMid: "par",
+  fbAyah: "dans le verset {ayah}", fbMore: "Et il y a {n} autres erreurs dans la liste.",
+  fbListen: "Écoutez la récitation correcte et répétez.", fbDoubtful: "Et il y a {n} mots à l'audition douteuse ; révisez-les avec un cheikh."
+},
+id: {
+  title: "Penguji Hafalan Al-Qur'an",
+  subtitle: "Ulangi hafalanmu seperti menyetor ke ustaz — mushaf tetap tersembunyi sampai selesai",
+  langLabel: "Bahasa:", profileLabel: "Tingkat toleransi:",
+  profileNative: "Penutur asli Arab (lebih ketat)", profileLearner: "Pembelajar non-Arab (lebih longgar)",
+  setupTitle: "Pilih surah dan rentang ayat", surahLabel: "Surah:", loadingSurahs: "Memuat surah…",
+  fromAyah: "Dari ayat:", toAyah: "Sampai ayat:",
+  startBtn: "🎙️ Mulai setoran", manualBtn: "Setoran manual (tanpa mikrofon)",
+  imamBtn: "Mode imam (koreksi otomatis saat membaca — eksperimental)",
+  recitingTitle: "Sedang menyetor… mushaf tersembunyi",
+  recitingHint: "Bacalah dari hafalan. Teks disembunyikan agar kamu bisa menilai diri dengan jujur.",
+  stopBtn: "⏹️ Berhenti dan lihat hasil", stopBtnImam: "⏹️ Akhiri mode dan lihat laporan (tekan lama)",
+  stopping: "Menghentikan…",
+  imamNote: "Mode imam (eksperimental): koreksi dilakukan otomatis saat membaca, hanya untuk kesalahan yang jelas dan terkonfirmasi. Mode ini tidak pernah menyela saat jeda untuk bernapas dan mengabaikan suara di sekitar. Uji dulu di luar salat dan minta ustaz memeriksanya sebelum dipakai dalam salat sungguhan. Untuk mengakhiri, tekan lama tombol berhenti.",
+  manualTitle: "Setoran manual",
+  manualHint: "Dengarkan bacaan yang benar, baca untuk dirimu sendiri, lalu tampilkan teks dan tandai kata-katanya: ketuk kata untuk berganti benar ← ragu ← terlupa.",
+  manualReveal: "Tampilkan teks untuk ditandai", manualDone: "Simpan hasil",
+  resultTitle: "Hasil",
+  errTypesNote: "Jenis kesalahan: <b>Lupa</b> = satu atau dua kata terlupa, <b>Terlewat</b> = kamu melompati bagian yang lebih panjang lalu lanjut, <b>Tertukar</b> = kamu mengucapkan kata lain menggantikan kata yang benar. Kuning = pendengaran ragu (mungkin benar, mikrofon tidak mendengar dengan baik).",
+  tashkeelNote: "Penting: teks yang ditampilkan adalah teks mushaf Utsmani apa adanya dengan tashkeel lengkap, tanpa perubahan. Alat ini hanya memeriksa kata (lupa/terlewat/tertukar); alat ini tidak bisa memeriksa tashkeel atau tajwid — pemeriksaan tashkeel dan ketepatan pengucapan harus dengan ustaz yang qualified.",
+  playAudio: "🔊 Dengarkan bacaan yang benar", speakFeedbackBtn: "🗣️ Koreksi suara (suara AI)", againBtn: "Setoran baru",
+  heardTitle: "Kata-kata seperti yang kamu ucapkan",
+  heardHint: "Ini kata-kata yang didengar pengenalan suara darimu, ditampilkan terpisah dari mushaf di atas agar kamu tahu persis apa yang kamu ucapkan. (Pengenalan suara mengembalikan kata tanpa tashkeel.)",
+  historyTitle: "Riwayat sesi dan kemajuan",
+  footer1: "Hanya alat bantu murajaah dan belajar; tidak menggantikan ustaz yang qualified dan tidak berlaku untuk ijazah. Pengenalan suara bisa keliru.",
+  footer2: "Teks Al-Qur'an Utsmani: Tanzil Project (tanzil.net) melalui AlQuran Cloud — CC BY 3.0, teks tidak diubah. Bacaan: Mishary Rashid Alafasy melalui Islamic Network CDN. Hanya riwayat Hafs pada versi ini.",
+  footer3: "Versi ini tanpa iklan dan tanpa pembayaran. Rencana monetisasi versi toko nanti: gratis untuk pengguna, hanya dari iklan halal yang tersaring (tidak pernah saat setoran atau salat), donasi sukarela, sponsor lembaga, atau dasbor guru untuk sekolah.",
+  heardSoFar: "Terdengar sejauh ini: {n} kata", correctionsSoFar: "Koreksi saat membaca: {n}", lastCorrection: "koreksi terakhir: {text}",
+  srWarnStart: "Browsermu tidak mendukung pengenalan suara. Coba Chrome atau Edge, atau gunakan setoran manual.",
+  srWarnInit: "Catatan: browsermu tidak mendukung pengenalan suara (coba Chrome atau Edge). Setoran manual tersedia.",
+  scoreText: "Nilaimu: {n}%", heardEmpty: "(Tidak ada suara terdengar — coba dekatkan ke mikrofon)",
+  errorsTitle: "Kesalahanmu dan jenisnya",
+  noErrors: "Tidak ada kesalahan yang jelas. Kata kuning (jika ada) hanya pendengaran yang ragu.",
+  errForgot: "Lupa", errSkipped: "Terlewat", errSubstituted: "Tertukar",
+  subItem: "Kamu mengucapkan «{heard}» menggantikan «{word}» — ayat {ayah}", errItem: "«{word}» — ayat {ayah}",
+  correctionsTitle: "Koreksi yang dilakukan saat membaca",
+  ayah: "ayat", meccan: "Makkiyah", medinan: "Madaniyah",
+  noSessions: "Belum ada sesi", progressLine: "{name}: {n} sesi, terbaik {best}%",
+  manualSaved: "Hasilmu tersimpan: {n}%", pct: "%",
+  fbPerfect: "Bacaanmu benar, bagus. Teruslah murajaah.", fbScore: "Nilaimu {n} persen.",
+  fbForgotPre: "Kamu lupa kata", fbSkippedPre: "Kamu melewatkan kata", fbSubPre: "Kamu menukar kata", fbSubMid: "dengan",
+  fbAyah: "di ayat {ayah}", fbMore: "Dan ada {n} kesalahan lain di daftar.",
+  fbListen: "Dengarkan bacaan yang benar dan ulangi.", fbDoubtful: "Dan ada {n} kata yang pendengarannya ragu; periksa dengan ustaz."
+},
+tr: {
+  title: "Kur'an Ezber Testi",
+  subtitle: "Ezberini hocaya dinletir gibi tekrar et — mushaf bitene kadar gizli kalır",
+  langLabel: "Dil:", profileLabel: "Tolerans düzeyi:",
+  profileNative: "Ana dili Arapça (daha sıkı)", profileLearner: "Arap olmayan öğrenci (daha fazla tolerans)",
+  setupTitle: "Sure ve aralığı seç", surahLabel: "Sure:", loadingSurahs: "Sureler yükleniyor…",
+  fromAyah: "Ayetten:", toAyah: "Ayete kadar:",
+  startBtn: "🎙️ Dinletmeye başla", manualBtn: "Manuel dinletme (mikrofonsuz)",
+  imamBtn: "İmam modu (okurken otomatik düzeltme — deneysel)",
+  recitingTitle: "Dinletiliyor… mushaf gizli",
+  recitingHint: "Ezberden oku. Kendini dürüstçe değerlendirebilmen için metin gizli.",
+  stopBtn: "⏹️ Durdur ve sonucu göster", stopBtnImam: "⏹️ Modu bitir ve raporu göster (basılı tut)",
+  stopping: "Durduruluyor…",
+  imamNote: "İmam modu (deneysel): düzeltme okuma sırasında otomatik yapılır, yalnızca açık ve doğrulanmış bir hata için. Nefes almak için verilen arada asla müdahale etmez ve çevredeki sesleri yok sayar. Önce namaz dışında test et ve gerçek namazda kullanmadan önce bir hocaya kontrol ettir. Bitirmek için durdur düğmesine basılı tut.",
+  manualTitle: "Manuel dinletme",
+  manualHint: "Doğru kıraati dinle, kendi kendine oku, sonra metni gösterip kelimeleri işaretle: kelimeye dokunarak doğru ← şüpheli ← unutulan arasında geçiş yap.",
+  manualReveal: "İşaretlemek için metni göster", manualDone: "Sonucu kaydet",
+  resultTitle: "Sonuç",
+  errTypesNote: "Hata türleri: <b>Unutma</b> = bir veya iki kelime unutuldu, <b>Atlama</b> = daha uzun bir bölümü atlayıp devam ettin, <b>Değiştirme</b> = doğru kelime yerine başka kelime söyledin. Sarı = şüpheli duyum (doğru olabilir, mikrofon iyi duymamıştır).",
+  tashkeelNote: "Önemli: gösterilen metin, tam harekeli Osmanlı mushaf metninin aynısıdır, hiçbir değişiklik yapılmaz. Bu araç yalnızca kelimeleri kontrol eder (unutma/atlama/değiştirme); harekeyi veya tecvidi kontrol edemez — hareke ve doğru telaffuz kontrolü ehil bir hocayla yapılmalıdır.",
+  playAudio: "🔊 Doğru kıraati dinle", speakFeedbackBtn: "🗣️ Sesli düzeltme (yapay zekâ sesi)", againBtn: "Yeni dinletme",
+  heardTitle: "Söylediğin gibi kelimeler",
+  heardHint: "Bunlar ses tanımanın senden duyduğu kelimelerdir; tam olarak ne söylediğini görebilmen için yukarıdaki mushaftan ayrı gösterilir. (Ses tanıma kelimeleri harekesiz döndürür.)",
+  historyTitle: "Oturum geçmişi ve ilerleme",
+  footer1: "Yalnızca tekrar ve çalışma yardımcısıdır; ehil bir hocanın yerini tutmaz ve icazet için geçerli değildir. Ses tanıma hata yapabilir.",
+  footer2: "Osmanlı Kur'an metni: Tanzil Project (tanzil.net), AlQuran Cloud üzerinden — CC BY 3.0, metin değiştirilmez. Kıraat: Mishary Rashid Alafasy, Islamic Network CDN üzerinden. Bu sürümde yalnızca Hafs rivayeti vardır.",
+  footer3: "Bu sürümde reklam ve ödeme yoktur. Mağaza sürümü için gelecek planı: kullanıcı için ücretsiz, yalnızca filtrelenmiş helal reklamlardan (dinletme veya namaz sırasında asla), isteğe bağlı bağışlardan, kurum sponsorluğundan veya okullar için öğretmen panellerinden.",
+  heardSoFar: "Şimdiye kadar duyulan: {n} kelime", correctionsSoFar: "Okuma sırasındaki düzeltmeler: {n}", lastCorrection: "son düzeltme: {text}",
+  srWarnStart: "Tarayıcın ses tanımayı desteklemiyor. Chrome veya Edge dene ya da manuel dinletmeyi kullan.",
+  srWarnInit: "Not: tarayıcın ses tanımayı desteklemiyor (Chrome veya Edge dene). Manuel dinletme kullanılabilir.",
+  scoreText: "Puanın: %{n}", heardEmpty: "(Ses duyulmadı — mikrofona yaklaşmayı dene)",
+  errorsTitle: "Hataların ve türleri",
+  noErrors: "Açık hata yok. Sarı kelimeler (varsa) yalnızca şüpheli duyumlardır.",
+  errForgot: "Unutma", errSkipped: "Atlama", errSubstituted: "Değiştirme",
+  subItem: "«{word}» yerine «{heard}» dedin — ayet {ayah}", errItem: "«{word}» — ayet {ayah}",
+  correctionsTitle: "Okuma sırasında yapılan düzeltmeler",
+  ayah: "ayet", meccan: "Mekkî", medinan: "Medenî",
+  noSessions: "Henüz oturum yok", progressLine: "{name}: {n} oturum, en iyi %{best}",
+  manualSaved: "Sonucun kaydedildi: %{n}", pct: "%",
+  fbPerfect: "Kıraatin doğru, aferin. Tekrar etmeye devam et.", fbScore: "Puanın yüzde {n}.",
+  fbForgotPre: "Şu kelimeyi unuttun:", fbSkippedPre: "Şu kelimeyi atladın:", fbSubPre: "Şu kelimeyi değiştirdin:", fbSubMid: "yerine",
+  fbAyah: "{ayah}. ayette", fbMore: "Ve listede {n} hata daha var.",
+  fbListen: "Doğru kıraati dinle ve tekrar et.", fbDoubtful: "Ve {n} kelimenin duyumu şüpheli; bir hocayla kontrol et."
+}
+};
+const LOCALES = { ar: "ar-EG", en: "en-US", ur: "ur-PK", fr: "fr-FR", id: "id-ID", tr: "tr-TR" };
+const ERR_LABEL = { "نسيان": "errForgot", "تجاوز": "errSkipped", "تبديل": "errSubstituted" };
+let lang = "ar";
+const t = k => (STRINGS[lang] && STRINGS[lang][k]) || STRINGS.ar[k] || k;
+const tf = (k, vars) => { let s = t(k); for (const [key, v] of Object.entries(vars || {})) s = s.split("{" + key + "}").join(v); return s; };
+function surahDisplayName(s) {
+  if (lang === "ar") return s.name;
+  if (lang === "en") return `${s.englishName} (${s.englishNameTranslation})`;
+  return s.englishName;
+}
+function buildSurahOptions() {
+  const sel = $("surah"); const cur = sel.value;
+  sel.innerHTML = surahs.map(s =>
+    `<option value="${s.number}">${s.number}. ${surahDisplayName(s)} (${s.numberOfAyahs} ${t("ayah")})</option>`).join("");
+  if (cur) sel.value = cur;
+}
+function applyLang() {
+  const rtl = lang === "ar" || lang === "ur";
+  document.documentElement.lang = lang;
+  document.documentElement.dir = rtl ? "rtl" : "ltr";
+  document.title = t("title");
+  document.querySelectorAll("[data-i18n]").forEach(el => { el.textContent = t(el.dataset.i18n); });
+  document.querySelectorAll("[data-i18n-html]").forEach(el => { el.innerHTML = t(el.dataset.i18nHtml); });
+  if (surahs.length) { buildSurahOptions(); onSurahChange(); }
+  renderHistory();
+}
+
 let surahs = [], current = null, recognition = null, transcript = "", timerInt = null, startedAt = 0, imamMode = false;
 let starting = false, stopping = false, lastStopAt = 0;   // guards against double-taps
 
@@ -157,8 +453,7 @@ async function loadSurahs() {
       surahs = j.data;
     }
   }
-  $("surah").innerHTML = surahs.map(s =>
-    `<option value="${s.number}">${s.number}. ${s.name} — ${s.englishName} (${s.numberOfAyahs} آية)</option>`).join("");
+  buildSurahOptions();
   onSurahChange();
   setReady(true);
   // Prefetch the full text while the user picks a surah, so starting is instant.
@@ -174,7 +469,7 @@ function onSurahChange() {
   const s = surahs[+$("surah").value - 1]; if (!s) return;
   $("toAyah").max = s.numberOfAyahs; $("fromAyah").max = s.numberOfAyahs;
   if (+$("toAyah").value > s.numberOfAyahs) $("toAyah").value = s.numberOfAyahs;
-  $("surahInfo").textContent = `${s.name} — ${s.englishName} (${s.englishNameTranslation}) — ${s.numberOfAyahs} آية — ${s.revelationType === "Meccan" ? "مكية" : "مدنية"}`;
+  $("surahInfo").textContent = `${surahDisplayName(s)} — ${s.numberOfAyahs} ${t("ayah")} — ${s.revelationType === "Meccan" ? t("meccan") : t("medinan")}`;
 }
 async function fetchRange(surah, from, to) {
   let all;
@@ -232,7 +527,7 @@ function imamCorrect(missedRaw) {
   imam.corrections.push(text);
   imamSpeak(text);
   const el = $("liveInfo");
-  if (el) el.textContent = `تصحيحات أثناء القراءة: ${imam.corrections.length} — آخر تصحيح: ${text}`;
+  if (el) el.textContent = `${tf("correctionsSoFar", { n: imam.corrections.length })} — ${tf("lastCorrection", { text })}`;
 }
 function imamWord(wRaw) {
   if (!imam) return;
@@ -279,9 +574,9 @@ async function startRecitation(imam) {
   imamMode = !!imam; transcript = "";
   $("setup").hidden = true; $("result").hidden = true; $("manual").hidden = true; $("reciting").hidden = false;
   $("imamNote").hidden = !imamMode;
-  $("liveInfo").textContent = imamMode ? "تصحيحات أثناء القراءة: 0" : "سمعت حتى الآن: 0 كلمة";
+  $("liveInfo").textContent = imamMode ? tf("correctionsSoFar", { n: 0 }) : tf("heardSoFar", { n: 0 });
   $("stopBtn").disabled = false;
-  $("stopBtn").textContent = imamMode ? "⏹️ إنهاء الوضع وعرض التقرير (اضغط مطولاً)" : "⏹️ إيقاف وعرض النتيجة";
+  $("stopBtn").textContent = imamMode ? t("stopBtnImam") : t("stopBtn");
   startedAt = Date.now();
   timerInt = setInterval(() => {
     const s = Math.floor((Date.now() - startedAt) / 1000);
@@ -289,7 +584,7 @@ async function startRecitation(imam) {
   }, 500);
   if (!srSupported()) {
     $("srWarn").hidden = false;
-    $("srWarn").textContent = "متصفحك لا يدعم التعرف على الصوت. جرّب Chrome أو Edge، أو استخدم التسميع اليدوي.";
+    $("srWarn").textContent = t("srWarnStart");
     stopRecitation(true); return;
   }
   if (imamMode) {
@@ -313,7 +608,7 @@ async function startRecitation(imam) {
         if (imamMode && added) imamFeed(added);
       }
     }
-    if (!imamMode) $("liveInfo").textContent = `سمعت حتى الآن: ${words(transcript).length} كلمة`;
+    if (!imamMode) $("liveInfo").textContent = tf("heardSoFar", { n: words(transcript).length });
   };
   recognition.onend = () => { if (!$("reciting").hidden) { try { recognition.start(); } catch (_) {} } };
   recognition.onerror = () => {};
@@ -324,7 +619,7 @@ async function stopRecitation(silent) {
   if (stopping) return;                            // one stop only, however many taps
   stopping = true; lastStopAt = Date.now();
   const btn = $("stopBtn");
-  btn.disabled = true; btn.textContent = "جاري الإيقاف…";
+  btn.disabled = true; btn.textContent = t("stopping");
   clearInterval(timerInt);
   if (recognition) { recognition.onend = null; try { recognition.stop(); } catch (_) {} recognition = null; }
   try { speechSynthesis.cancel(); } catch (_) {}
@@ -346,17 +641,17 @@ async function stopRecitation(silent) {
     corrections: imamMode && imam ? imam.corrections.slice() : [] });
   stopping = false;
 }
-const arNum = n => n.toLocaleString("ar-EG");
+const arNum = n => n.toLocaleString(LOCALES[lang] || "ar-EG");
 function renderResult(data, expWords, wordAyah, status, errors, score) {
   $("result").hidden = false; $("setup").hidden = false;
-  $("score").textContent = `نتيجتك: ${score}٪`;
+  $("score").textContent = tf("scoreText", { n: score });
   // The words exactly as heard from the reciter, shown separately from the
   // mushaf above so he can see what he actually said. Neutral display:
   // nothing here is marked as an error (errors live in the mushaf display).
   const heard = transcript.trim().split(/\s+/).filter(Boolean);
   $("heardWords").innerHTML = heard.length
     ? heard.map(w => `<span class="hw">${w}</span>`).join(" ")
-    : "(لم يُسمع نص — جرّب تقرب من الميكروفون)";
+    : t("heardEmpty");
   let html = data.basmala ? `<span class="basmala">${data.basmala}</span>` : "";
   let wi = 0;
   data.ayahs.forEach(a => {
@@ -368,17 +663,17 @@ function renderResult(data, expWords, wordAyah, status, errors, score) {
   // Error-type list: نسيان / تجاوز / تبديل, with ayah numbers.
   const el = $("errorList");
   if (!errors.length) {
-    el.innerHTML = `<p class="ok">لا توجد أخطاء واضحة. الكلمات الصفراء (إن وجدت) مشكوك في سماعها فقط.</p>`;
+    el.innerHTML = `<p class="ok">${t("noErrors")}</p>`;
   } else {
-    el.innerHTML = "<h3>أخطاؤك ونوع كل خطأ</h3><ul>" + errors.map(e => {
+    el.innerHTML = `<h3>${t("errorsTitle")}</h3><ul>` + errors.map(e => {
       const w = expWords[e.i], ay = arNum(wordAyah[e.i]);
       return e.type === "تبديل"
-        ? `<li><b>تبديل</b>: قلت «${e.heard}» مكان «${w}» — آية ${ay}</li>`
-        : `<li><b>${e.type}</b>: «${w}» — آية ${ay}</li>`;
+        ? `<li><b>${t(ERR_LABEL[e.type])}</b>: ${tf("subItem", { heard: e.heard, word: w, ayah: ay })}</li>`
+        : `<li><b>${t(ERR_LABEL[e.type])}</b>: ${tf("errItem", { word: w, ayah: ay })}</li>`;
     }).join("") + "</ul>";
   }
   if (imamMode && imam && imam.corrections.length) {
-    el.innerHTML += `<h3>تصحيحات تمت أثناء القراءة</h3><ul>` +
+    el.innerHTML += `<h3>${t("correctionsTitle")}</h3><ul>` +
       imam.corrections.map(c => `<li>${c}</li>`).join("") + "</ul>";
   }
   $("playAudio").onclick = () => playAyahs(data.ayahs.map(a => a.number));
@@ -389,24 +684,45 @@ function playAyahs(globalNumbers) {
   const next = () => { if (i >= globalNumbers.length) return; audio.src = AUDIO + globalNumbers[i++] + ".mp3"; audio.play().catch(() => {}); };
   audio.onended = next; next();
 }
+/* Spoken feedback: the error type and explanations are spoken in the
+   user's UI language, while the Quran words themselves are always
+   pronounced with an Arabic voice. Segments play one after another. */
+const TTS_LANG = { ar: "ar-SA", en: "en-US", ur: "ur-PK", fr: "fr-FR", id: "id-ID", tr: "tr-TR" };
+function speakSegments(segs) {
+  let i = 0;
+  const next = () => {
+    if (i >= segs.length) return;
+    const s = segs[i++];
+    const u = new SpeechSynthesisUtterance(s.text);
+    u.lang = s.ar ? "ar-SA" : (TTS_LANG[lang] || "ar-SA");
+    u.onend = next; u.onerror = next;
+    speechSynthesis.speak(u);
+  };
+  try { speechSynthesis.cancel(); } catch (_) {}
+  next();
+}
 function speakFeedback(score, expWords, wordAyah, status, errors) {
   const doubtful = expWords.filter((_, i) => status[i] === "doubtful");
-  let text;
+  const segs = [];
   if (!errors.length) {
-    text = "قراءتك صحيحة، أحسنت. واصل المراجعة.";
+    segs.push({ text: t("fbPerfect") });
   } else {
-    const parts = errors.slice(0, 6).map(e => {
+    segs.push({ text: tf("fbScore", { n: score }) });
+    errors.slice(0, 6).forEach(e => {
       const w = expWords[e.i], ay = wordAyah[e.i];
-      if (e.type === "تبديل") return `بدّلت كلمة ${w} فقلت ${e.heard} في الآية ${ay}`;
-      if (e.type === "تجاوز") return `تجاوزت كلمة ${w} في الآية ${ay}`;
-      return `نسيت كلمة ${w} في الآية ${ay}`;
+      if (e.type === "تبديل") {
+        segs.push({ text: t("fbSubPre") }, { text: w, ar: true }, { text: t("fbSubMid") }, { text: e.heard, ar: true }, { text: tf("fbAyah", { ayah: ay }) });
+      } else if (e.type === "تجاوز") {
+        segs.push({ text: t("fbSkippedPre") }, { text: w, ar: true }, { text: tf("fbAyah", { ayah: ay }) });
+      } else {
+        segs.push({ text: t("fbForgotPre") }, { text: w, ar: true }, { text: tf("fbAyah", { ayah: ay }) });
+      }
     });
-    text = `نتيجتك ${score} بالمئة. ${parts.join(". ")}.`;
-    if (errors.length > 6) text += ` وهناك ${errors.length - 6} أخطاء أخرى في القائمة.`;
-    text += " اسمع التلاوة الصحيحة وكرر.";
+    if (errors.length > 6) segs.push({ text: tf("fbMore", { n: errors.length - 6 }) });
+    segs.push({ text: t("fbListen") });
   }
-  if (doubtful.length) text += ` وفيه ${doubtful.length} كلمات مشكوك في سماعها، راجعها مع شيخ.`;
-  const u = new SpeechSynthesisUtterance(text); u.lang = "ar-SA"; speechSynthesis.speak(u);
+  if (doubtful.length) segs.push({ text: tf("fbDoubtful", { n: doubtful.length }) });
+  speakSegments(segs);
 }
 
 /* ---------- Manual mode ---------- */
@@ -430,7 +746,7 @@ $("manualReveal").onclick = () => {
 $("manualDone").onclick = () => {
   const score = manualState.length ? Math.round(100 * manualState.reduce((a, s) => a + (s === "correct" ? 1 : s === "doubtful" ? 0.5 : 0), 0) / manualState.length) : 0;
   saveSession({ surah: +$("surah").value, from: +$("fromAyah").value, to: +$("toAyah").value, score, transcript: "(تسميع يدوي)", date: new Date().toISOString(), missed: [], doubtful: [], errors: [], corrections: [] });
-  $("manual").hidden = true; $("setup").hidden = false; alert("اتحفظت نتيجتك: " + score + "٪");
+  $("manual").hidden = true; $("setup").hidden = false; alert(tf("manualSaved", { n: score }));
 };
 
 /* ---------- Storage / history ---------- */
@@ -442,13 +758,13 @@ function saveSession(s) {
 function renderHistory() {
   const all = JSON.parse(localStorage.getItem(KEY) || "[]");
   $("sessions").innerHTML = all.map(s => {
-    const name = surahs[s.surah - 1] ? surahs[s.surah - 1].name : s.surah;
-    return `<li>${new Date(s.date).toLocaleString("ar-EG")} — ${name} (${s.from}–${s.to}) — ${s.score}٪</li>`;
-  }).join("") || "<li>لا جلسات بعد</li>";
+    const name = surahs[s.surah - 1] ? surahDisplayName(surahs[s.surah - 1]) : s.surah;
+    return `<li>${new Date(s.date).toLocaleString(LOCALES[lang] || "ar-EG")} — ${name} (${s.from}–${s.to}) — ${s.score}${t("pct")}</li>`;
+  }).join("") || `<li>${t("noSessions")}</li>`;
   const bySurah = {};
   all.forEach(s => { (bySurah[s.surah] = bySurah[s.surah] || []).push(s.score); });
   $("progress").innerHTML = Object.entries(bySurah).map(([n, scores]) =>
-    `<p>${surahs[n - 1] ? surahs[n - 1].name : n}: ${scores.length} جلسة، الأفضل ${Math.max(...scores)}٪</p>`).join("");
+    `<p>${tf("progressLine", { name: surahs[n - 1] ? surahDisplayName(surahs[n - 1]) : n, n: scores.length, best: Math.max(...scores) })}</p>`).join("");
 }
 
 /* ---------- Wire up ---------- */
@@ -465,8 +781,13 @@ $("stopBtn").addEventListener("pointerdown", () => { if (imamMode) pressTimer = 
   $("stopBtn").addEventListener(ev, () => clearTimeout(pressTimer)));
 $("againBtn").onclick = () => { $("result").hidden = true; window.scrollTo({ top: 0, behavior: "smooth" }); };
 $("lang").onchange = e => {
-  const en = e.target.value === "en";
-  document.documentElement.lang = en ? "en" : "ar"; document.documentElement.dir = en ? "ltr" : "rtl";
+  lang = e.target.value;
+  try { localStorage.setItem("tasmee_lang", lang); } catch (_) {}
+  applyLang();
 };
-if (!srSupported()) { $("srWarn").hidden = false; $("srWarn").textContent = "تنبيه: متصفحك لا يدعم التعرف على الصوت (جرّب Chrome أو Edge). التسميع اليدوي متاح."; }
+lang = (() => { try { return localStorage.getItem("tasmee_lang") || "ar"; } catch (_) { return "ar"; } })();
+if (!STRINGS[lang]) lang = "ar";
+$("lang").value = lang;
+applyLang();
+if (!srSupported()) { $("srWarn").hidden = false; $("srWarn").textContent = t("srWarnInit"); }
 loadSurahs().then(renderHistory);

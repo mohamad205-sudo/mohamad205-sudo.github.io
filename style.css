@@ -14,7 +14,7 @@ input[type=number] { width: 80px; }
 .warn { color: #b45309; background: #fff7ed; border: 1px solid #fed7aa; padding: 10px; border-radius: 8px; }
 .timer { font-size: 28px; font-variant-numeric: tabular-nums; }
 .score { font-size: 22px; font-weight: bold; color: #14532d; }
-.mushaf { font-family: "Amiri Quran", "Traditional Arabic", serif; font-size: 26px; line-height: 2.1; background: #fffdf5; border: 1px solid #e3dcc8; border-radius: 10px; padding: 18px; }
+.mushaf { font-family: "Amiri Quran", "Traditional Arabic", serif; font-size: 26px; line-height: 2.1; background: #fffdf5; border: 1px solid #e3dcc8; border-radius: 10px; padding: 18px; direction: rtl; text-align: right; }
 .mushaf .basmala { text-align: center; display: block; margin-bottom: 10px; }
 .mushaf .ayahnum { color: #14532d; font-size: 20px; }
 .mushaf .w.missed { color: #b91c1c; text-decoration: line-through; }
@@ -30,7 +30,7 @@ footer { color: #666; font-size: 13px; }
 .errlist .ok { color: #14532d; font-weight: bold; }
 #liveInfo { font-size: 17px; font-weight: bold; color: #14532d; }
 /* Words-as-heard chips: neutral, separate from the mushaf display. */
-.heard { background: #f3f6f0; border: 1px solid #d8e2cf; border-radius: 10px; padding: 14px; line-height: 2.2; }
+.heard { background: #f3f6f0; border: 1px solid #d8e2cf; border-radius: 10px; padding: 14px; line-height: 2.2; direction: rtl; text-align: right; }
 .heard .hw { display: inline-block; background: #fff; border: 1px solid #c9d6bd; border-radius: 6px; padding: 0 8px; margin: 2px; font-size: 20px; }
 /* Skeleton loading state: shown until the surah list is ready. */
 body.loading #setup { opacity: .65; }
